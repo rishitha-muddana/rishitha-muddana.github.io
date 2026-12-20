@@ -1,120 +1,111 @@
 import { useState } from 'react'
-import { ArrowRight, ArrowUpRight, Check, GitPullRequest, RotateCcw } from 'lucide-react'
+import { Check, FileCode2, Github, GitPullRequest, MessageSquare, RotateCcw, ScanLine } from 'lucide-react'
 import { links } from '../data/portfolio'
 
-const examples = [
-  { used: 24000, billed: 26400, id: '034' },
-  { used: 15600, billed: 13000, id: '035' },
-  { used: 17000, billed: 17200, id: '036' },
+const invoices = [
+  { id: '034', events: 24000, billed: 26400, range: '09:00 to 10:00', cause: 'A retry counted the same batch twice.' },
+  { id: '035', events: 15600, billed: 13000, range: '12:00 to 13:00', cause: 'A batch arrived after the billing cutoff.' },
+  { id: '036', events: 17000, billed: 17200, range: '16:00 to 17:00', cause: 'Two usage windows overlapped.' },
 ]
-
-const number = new Intl.NumberFormat('en-US')
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+const money = (calls:number) => (calls/100).toLocaleString('en-US',{style:'currency', currency:'USD'})
+const count = (calls:number) => calls.toLocaleString('en-US')
 
 function Invoice() {
-  const [index, setIndex] = useState(0)
-  const [corrected, setCorrected] = useState(false)
-  const { used, billed, id } = examples[index]
-  const total = corrected ? used : billed
-  const difference = used - billed
-  function change() {
-    if (corrected) setIndex((index + 1) % examples.length)
-    setCorrected(!corrected)
+  const [index,setIndex] = useState(0)
+  const [stage,setStage] = useState(0)
+  const { events, billed, id, range, cause } = invoices[index]
+  const difference = billed-events
+  const total = stage===2 ? events : billed
+  const next = () => {
+    if (stage===2) setIndex((index+1)%invoices.length)
+    setStage((stage+1)%3)
   }
-  return (
-    <div className="receipt instrument">
-      <div className="receipt-title">
-        <strong>Invoice #{id}</strong>
-        <span className={corrected ? 'good' : 'flag'}>{corrected ? 'Matched' : 'Mismatch'}</span>
+  return <div className="ledger">
+    <div className="slot"/>
+    <div className="roll">
+      <div className="invoice" key={id}>
+        <div className="invoice-head">
+          <b>Invoice #{id}</b>
+          <span className={stage===2 ? 'stamp matched' : 'stamp'}>{stage===2?'Matched':'Mismatch'}</span>
+        </div>
+        <p>API usage · $0.01 per call</p>
+        <dl>
+          <div><dt>Recorded calls</dt><dd>{count(events)}</dd></div>
+          <div><dt>Billed calls</dt><dd>{count(total)}</dd></div>
+          <div><dt>Amount due</dt><dd>{money(total)}</dd></div>
+        </dl>
+        <div className="inspection" role="status">
+          {stage===0 && <><strong>{count(Math.abs(difference))} {difference>0?'extra':'missing'} calls</strong>{money(Math.abs(difference))} {difference>0?'overbilled':'underbilled'}</>}
+          {stage===1 && <><strong>{range} UTC</strong>{cause}</>}
+          {stage===2 && <><strong>{money(Math.abs(difference))} {difference>0?'removed from':'added to'} the bill</strong>Usage and invoice now agree.</>}
+        </div>
+        <div className="barcode"/>
       </div>
-      <p className="caption">API usage at $0.01 per call</p>
-      <dl className="amounts">
-        <div><dt>Recorded calls</dt><dd>{number.format(used)}</dd></div>
-        <div><dt>Billed calls</dt><dd>{number.format(total)}</dd></div>
-        <div><dt>Total</dt><dd>{money.format(total / 100)}</dd></div>
-      </dl>
-      <div className="demo-outcome" role="status">{corrected
-        ? `${money.format(Math.abs(difference) / 100)} ${difference > 0 ? 'added to' : 'removed from'} the bill.`
-        : `${number.format(Math.abs(difference))} ${difference > 0 ? 'missing' : 'extra'} calls on this bill.`}
-      </div>
-      <button className="demo-button" onClick={change}>
-        {corrected ? <>Next sample <ArrowRight /></> : <>Reconcile invoice <Check /></>}
-      </button>
     </div>
-  )
+    <button className="demo-action" onClick={next}>
+      {stage===0 ? <ScanLine/> : stage===1 ? <Check/> : <RotateCcw/>}
+      {['Trace mismatch','Reconcile invoice','Next invoice'][stage]}
+    </button>
+  </div>
 }
-
-const revisions = [
-  {
-    code: ['balance = amount / count', 'return balance'],
-    comment: 'A count of zero will cause a division error. Check count before dividing.',
-  },
-  {
-    code: ['if count == 0: return 0', 'return amount / count'],
-    comment: 'The guard handles zero. Add a test to confirm the expected result for an empty group.',
-  },
-]
 
 function Review() {
-  const [step, setStep] = useState(0)
-  const revision = step < 2 ? 0 : 1
-  const showReview = step > 0
-  const comment = revisions[step === 3 ? 1 : 0].comment
-  return (
-    <div className="review instrument">
-      <div className="review-title"><GitPullRequest /> Calculate average <span>#42</span></div>
-      <div className="code">
-        <span>balance.py</span>
-        {revisions[revision].code.map(line => <code key={line}>+ {line}</code>)}
-      </div>
-      <div className="comment" role="status">
-        {showReview ? <><strong>Reviewer {step === 3 && ' · edited'}</strong><p>{comment}</p></>
-          : <p>Request a review to see the bot’s comment on this sample change.</p>}
-      </div>
-      <button className="demo-button" onClick={() => setStep((step + 1) % 4)}>
-        {['Run /review', 'Apply fix', 'Run /review again', 'Reset sample'][step]}
-        {step === 3 ? <RotateCcw /> : <ArrowRight />}
-      </button>
+  const [step,setStep] = useState(0)
+  const fixed = step>=2
+  return <div className="pull">
+    <div className="pull-heading">
+      <h4>Average charge per call <span>#42</span></h4>
+      <div><span className="pr-badge"><GitPullRequest size={14}/>Open</span><code>billing/average</code><span className="added">+{fixed?4:2}</span></div>
     </div>
-  )
-}
-
-function Print({ alternate = false }: { alternate?: boolean }) {
-  return (
-    <svg className="watermark" viewBox="-300 -300 600 600" stroke="currentColor" fill="none" strokeWidth=".9" aria-hidden="true">
-      {Array.from({length: 100}, (_, i) =>
-        <ellipse key={i} cx={alternate ? 74 : 0} cy={alternate ? 45 : 0} rx={alternate ? 155 : 268} ry={alternate ? 255 : 120}
-          transform={`rotate(${i * (alternate ? 3.6 : 1.8)})`} />
-      )}
-    </svg>
-  )
+    <div className="diff">
+      <div className="diff-heading"><FileCode2 size={16}/> billing.py</div>
+      <pre><code><span>18</span>{'   '}<i>return</i> total</code>
+        <code><span>19</span></code>
+        <code className="add"><span>20</span> + <i>def</i> <b>average</b>(total, calls):</code>
+        {fixed && <><code className="add"><span>21</span> +     <i>if</i> calls == <em>0</em>:</code>
+        <code className="add"><span>22</span> +         <i>return</i> <em>0</em></code></>}
+        <code className="add"><span>{fixed?'23':'21'}</span> +     <i>return</i> total / calls</code>
+      </pre>
+    </div>
+    <div className="thread" role="status">
+      {step===0 ? <div className="draft"><MessageSquare size={16}/><code>/review</code></div> :
+        <div className="comment">
+          <b><Github size={17}/> code-reviewer <span>bot</span>{step===3 && <small>edited</small>}</b>
+          <p>{step===3 ? 'The guard handles zero calls. Add a test for an empty billing period.' : 'This raises ZeroDivisionError when there are no calls. Handle that case before dividing.'}</p>
+        </div>}
+    </div>
+    <button className="demo-action" onClick={() => setStep((step+1)%4)}>
+      {step===3 ? <RotateCcw/> : step===1 ? <Check/> : <MessageSquare/>}
+      {['Request review','Apply fix','Run /review again','Reset pull request'][step]}
+    </button>
+  </div>
 }
 
 export default function Projects() {
   return (
-    <section className="wrap section" id="work" aria-labelledby="projects">
-      <div className="project-heading">
-        <h2 id="projects">Selected projects<span>.</span></h2>
-        <p>Try the demos with sample data.</p>
-      </div>
-      <div className="projects">
-        <article>
-          <div className="stage ledger"><Print /><Invoice /></div>
-          <div className="project-copy">
-            <h3>Revenue Assurance Platform</h3>
-            <p>I built a system to check invoices against actual API usage. In a test with 100,000 synthetic events, it found and corrected all 275 errors planted in the bills.</p>
-            <p>Reprocessing just the affected records was 9.6 times faster than rebuilding everything.</p>
+    <section className="section" id="work" aria-labelledby="projects">
+      <div className="wrap">
+        <h2 className="section-title" id="projects">Projects</h2>
+        <article className="project billing">
+          <div className="project-copy copy">
+            <span className="project-name">Revenue Assurance Platform</span>
+            <h3>One retry, two charges.</h3>
+            <p>A batch of API calls gets counted twice. The invoice looks right until you line it up with the usage log. I built a reconciliation engine to find gaps like this and replay only the affected records.</p>
+            <p>I planted 275 billing errors in 100,000 synthetic events. The engine caught and corrected every one. A partial replay was 9.6 times faster than a full rebuild.</p>
             <p className="tools">Python, DuckDB, FastAPI, Streamlit, Docker, pytest</p>
           </div>
+          <div className="stage billing-art"><Invoice/></div>
         </article>
-        <article>
-          <div className="stage code-stage"><Print alternate /><Review /></div>
-          <div className="project-copy">
-            <h3>AI GitHub Code Reviewer</h3>
-            <p>I built a GitHub app that reviews a pull request when someone types <code>/review</code>. Each new review updates a single comment, so feedback stays in one place as the code changes.</p>
+        <article className="project github">
+          <div className="project-copy copy">
+            <span className="project-name">AI GitHub Code Reviewer</span>
+            <h3>A review that keeps up with the code.</h3>
+            <p>Push a fix and yesterday’s review can already be out of date. I wanted a pull request to have one place where a developer could see what still needs work.</p>
+            <p>My GitHub app reads the diff when someone comments <code>/review</code>. Run it again after a commit and it edits its original comment, keeping the conversation in one thread.</p>
             <p className="tools">Node.js, Express, GitHub API, OpenAI API</p>
-            <a className="text-link" href={links.github + '/ai-github-code-reviewer'} target="_blank" rel="noopener noreferrer">View source <ArrowUpRight /></a>
+            <a className="inline-link" href={links.github+'/ai-github-code-reviewer'} target="_blank" rel="noopener noreferrer"><Github size={19}/> View on GitHub</a>
           </div>
+          <div className="stage code-art"><Review/></div>
         </article>
       </div>
     </section>

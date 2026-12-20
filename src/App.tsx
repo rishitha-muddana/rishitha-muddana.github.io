@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpRight, Check, Copy, Menu, X } from 'lucide-react'
-import Current from './components/Current'
+import { Check, Copy, Menu, X, Mail, Download, Linkedin, Github, Shuffle, Sun, Moon } from 'lucide-react'
+import Current, { scenes } from './components/Current'
 import Projects from './components/Projects'
-import Background from './components/Background'
+import { Experience, About } from './components/Background'
 import { links } from './data/portfolio'
 
 function Monogram() {
   return (
     <a className="monogram" href="#top" aria-label="Rishitha Muddana, back to top">
-      <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-        {Array.from({length: 12}, (_, i) => <ellipse key={i} cx="30" cy="30" rx="28" ry="11" transform={`rotate(${i*15} 30 30)`} />)}
-      </svg><span>RM</span>
+      <svg viewBox="0 0 68 36" fill="none" stroke="currentColor" strokeWidth="5.5" aria-hidden="true">
+        <path d="M4 32V5h14a7 7 0 0 1 0 14h-6l13 13M33 32V5h2l12 17L59 5h2v27" strokeLinejoin="round" />
+      </svg>
     </a>
   )
 }
 
-function Header() {
+function Header({ light, toggle }: {light: boolean, toggle: () => void}) {
   const [menu, setMenu] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
@@ -45,19 +45,25 @@ function Header() {
     <header className="site-header wrap" ref={header} onClick={e => {
       if ((e.target as HTMLElement).closest('a')) setMenu(false)
     }}>
-      <Monogram />
+      <div className="identity"><Monogram /><span>Open to work</span></div>
       <button ref={button} className="menu-button circle" aria-expanded={menu}
         aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-controls="navigation"
         onClick={() => setMenu(!menu)}>
         {menu ? <X /> : <Menu />}
       </button>
       <nav id="navigation" className={menu ? 'open' : ''} aria-label="Main">
-        <a href="#work">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#work">Projects</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href={links.resume} target="_blank" rel="noopener">Résumé <Download size={15} /></a>
       </nav>
-      <a className="resume-link pill" href={links.resume} target="_blank" rel="noopener">Résumé <ArrowUpRight size={18} /></a>
+      <div className="quick-links">
+        <button className="mode circle" onClick={toggle} aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
+          title={light ? 'Switch to dark mode' : 'Switch to light mode'}>
+          {light ? <Moon size={20}/> : <Sun size={20}/>}
+        </button>
+        <a className="pill email-me" href={'mailto:' + links.email}><Mail size={16}/> Email me</a>
+      </div>
     </header>
   )
 }
@@ -86,30 +92,6 @@ function Location() {
   )
 }
 
-function Intro() {
-  return (
-    <section aria-labelledby="name" className="intro">
-      <div className="intro-text">
-        <a href="#about" className="portrait" aria-label="About Rishitha">
-          <img src="/images/rishitha.webp" width="80" height="80" alt="Rishitha Muddana" />
-          <svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round">
-            <path d="M5 17Q8 9 8 3M15 22l13-12M21 32l14-3"/>
-          </svg>
-        </a>
-        <h1 id="name">Rishitha <em>Muddana</em></h1>
-        <p className="role">Software Engineer at <a href="#northern-trust">Northern Trust</a></p>
-        <p className="intro-copy">I build AI agents and data infrastructure for banking.</p>
-        <div className="intro-actions">
-          <a className="pill solid" href="#work">Explore my work <ArrowDown size={18} /></a>
-          <a className="text-link" href="#contact">Get in touch <ArrowUpRight size={18} /></a>
-        </div>
-      </div>
-      <Current />
-      <Location />
-    </section>
-  )
-}
-
 function Contact() {
   const [feedback, setFeedback] = useState('')
   useEffect(() => {
@@ -128,28 +110,18 @@ function Contact() {
 
   return (
     <footer id="contact">
-      <div className="wrap">
-        <div className="contact-top">
-          <div>
-            <h2>Say hello<span>.</span></h2>
-            <div className="email">
-              <a href={'mailto:' + links.email}>{links.email}</a>
-              <button className="circle" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
-                {feedback === 'Copied' ? <Check /> : <Copy />}
-              </button>
-              <span role="status">{feedback}</span>
-            </div>
-          </div>
-          <div className="footer-links">
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight /></a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight /></a>
-            <a href={links.resume} target="_blank" rel="noopener">Résumé <ArrowUpRight /></a>
-          </div>
+      <div className="wrap footer-row">
+        <div className="email">
+          <a href={'mailto:' + links.email}>{links.email}</a>
+          <button className="circle" onClick={copyEmail} aria-label="Copy email address" title="Copy email address">
+            {feedback === 'Copied' ? <Check size={17}/> : <Copy size={17}/>}
+          </button>
+          <span role="status">{feedback}</span>
         </div>
-        <div className="footer-bottom">
-          <Monogram />
-          <span>© Rishitha Muddana</span>
-          <a href="#top">Back to top <ArrowUp size={16} /></a>
+        <div className="footer-links">
+          <a href={links.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={17}/> LinkedIn</a>
+          <a href={links.github} target="_blank" rel="noopener noreferrer"><Github size={17}/> GitHub</a>
+          <a href="#top">Back to top</a>
         </div>
       </div>
     </footer>
@@ -157,18 +129,55 @@ function Contact() {
 }
 
 export default function App() {
+  const [scene, setScene] = useState(0)
+  const [light, setLight] = useState(false)
+
+  useEffect(() => {
+    try { setLight(localStorage.getItem('theme') === 'light') } catch { /* Storage is optional. */ }
+  }, [])
+  useEffect(() => {
+    const bg = getComputedStyle(document.getElementById('top')!).getPropertyValue('--bg')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg.trim())
+    document.documentElement.style.backgroundColor = bg
+  }, [light, scene])
+  function toggle() {
+    setLight(!light)
+    try { localStorage.setItem('theme', light ? 'dark' : 'light') } catch { /* Private browsing. */ }
+  }
   return (
-    <div id="top">
-      <a className="skip-link" href="#work">Skip to work</a>
+    <div id="top" data-scene={scene} data-theme={light ? 'light' : 'dark'}>
+      <a className="skip-link" href="#experience">Skip to experience</a>
       <main>
         <div className="cover">
-          <Header />
-          <Intro />
+          <Current scene={scene} light={light}/>
+          <Header light={light} toggle={toggle}/>
+          <section aria-labelledby="name" className="intro">
+            <a href="#about" className="portrait" aria-label="About Rishitha">
+              <img src="/images/rishitha.webp" width="92" height="92" alt="Rishitha Muddana" />
+            </a>
+            <h1 id="name">Rishitha Muddana</h1>
+            <p className="role">Software Engineer at <a href="#northern-trust">Northern Trust</a></p>
+            <p className="intro-copy">I build backend systems for financial products and AI tools for the engineers who run them.</p>
+            <div className="intro-actions">
+              <a className="pill connect" href={links.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={18}/> Get in touch</a>
+              <a className="pill" href={links.github} target="_blank" rel="noopener noreferrer"><Github size={19}/> GitHub</a>
+            </div>
+          </section>
+          <div className="intro-base wrap">
+            <Location />
+            <a href="#experience" className="scroll" aria-label="Scroll to experience"><span/></a>
+            <button className="pill shuffle" onClick={() => setScene(i => (i+1)%scenes.length)} title="Change the scene">
+              <Shuffle size={18}/> Remix
+              <span className="swatch" aria-hidden="true"/>
+            </button>
+            <span className="sr-only" aria-live="polite">{scenes[scene]}</span>
+          </div>
         </div>
-        <Projects />
-        <Background />
+        <Experience/>
+        <Projects/>
+        <About/>
       </main>
-      <Contact />
+      <Contact/>
     </div>
   )
 }

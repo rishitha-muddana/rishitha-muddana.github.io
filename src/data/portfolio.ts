@@ -71,3 +71,52 @@ export const skills = [
   ['Data & streaming', 'Kafka, Spark, Airflow, Databricks, dbt, Snowflake, BigQuery, PostgreSQL, Cosmos DB, Redis'],
   ['Infrastructure', 'Azure, AWS, Google Cloud, Docker, Kubernetes, GitHub Actions, Jenkins, Application Insights, Linux'],
 ]
+
+// Each project has its own repository and its own GitHub Pages site.
+export const projects = [
+  {
+    name: 'Junk Monster',
+    repo: 'junkmonster',
+    image: 'junk-monster',
+    alt: 'Junk Monster home page with a treasure chest monster drawn in letters',
+    title: 'Your old files are dinner.',
+    copy: 'A free terminal game that finds duplicate files, big forgotten files and slow programs. You pick what the monsters eat. It asks before every bite, and files only go to the trash.',
+    tools: 'Node.js, GitHub Actions, Windows, macOS, Linux',
+  },
+  {
+    name: 'Try First',
+    repo: 'tryfirst',
+    image: 'try-first',
+    alt: 'Try First testing a move: the van is loaded and an armchair is left outside',
+    title: 'The van has room. The armchair still won’t fit.',
+    copy: 'AI models answer fast, but they never try the plan. Try First builds a small pretend version and tests it. Out of 100 first answers from an AI model, it caught 8 that didn’t hold up.',
+    tools: 'TypeScript, React, MCP, Vite, Playwright',
+  },
+  {
+    name: 'Funded',
+    repo: 'Funded',
+    image: 'funded',
+    alt: 'Funded home page with a real job ad for an Accounting Lead',
+    title: 'A job ad is a problem with a budget.',
+    copy: 'Funded read 3,565 job ads to find problems companies already pay people to solve. It shows who shares each problem and who already sells a fix, then tests how much of the work AI can do.',
+    tools: 'Next.js, React, TypeScript, Python',
+  },
+  {
+    name: 'Exposure',
+    repo: 'Exposure',
+    image: 'exposure',
+    alt: 'Exposure dashboard with a San Francisco budget and a sample portfolio',
+    title: 'Gas went up more. Rent cost more.',
+    copy: 'Percentages in the news are hard to apply to your own money. Exposure takes a budget and a portfolio, turns headlines and local prices into dollars, and shows the math behind each number.',
+    tools: 'Next.js, React, TypeScript, PostgreSQL',
+  },
+  {
+    name: 'Agenda',
+    repo: 'agenda-order-agent',
+    image: 'agenda',
+    alt: 'Agenda comparing four ways to take an order for 60 cupcakes',
+    title: 'Sixty cupcakes by Saturday?',
+    copy: 'An order agent for a small bakery, with a made-up shop to try it in. It checks the oven, the ingredients and the bank before saying yes. Then it follows the order until it’s paid.',
+    tools: 'Next.js, React, TypeScript, PostgreSQL',
+  },
+]

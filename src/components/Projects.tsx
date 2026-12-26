@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Check, FileCode2, Github, GitPullRequest, MessageSquare, RotateCcw, ScanLine } from 'lucide-react'
-import { links } from '../data/portfolio'
+import { ArrowUpRight, Check, FileCode2, Github, GitPullRequest, MessageSquare, RotateCcw, ScanLine } from 'lucide-react'
+import { links, projects } from '../data/portfolio'
 
 const invoices = [
   { id: '034', events: 24000, billed: 26400, range: '09:00 to 10:00', cause: 'A retry counted the same batch twice.' },
@@ -81,11 +81,35 @@ function Review() {
   </div>
 }
 
+function Gallery() {
+  return <div className="gallery">
+    {projects.map(({name, repo, image, alt, title, copy, tools}) => {
+      const site = `https://rishitha-muddana.github.io/${repo}/`
+      return <article className="live" key={repo}>
+        <a className="shot" href={site} target="_blank" rel="noopener" aria-label={`Open ${name}`}>
+          <img src={`/images/projects/${image}.webp`} width="1380" height="862" alt={alt} loading="lazy" decoding="async"/>
+        </a>
+        <div className="project-copy copy">
+          <span className="project-name">{name}</span>
+          <h3><a href={site} target="_blank" rel="noopener">{title}</a></h3>
+          <p>{copy}</p>
+          <p className="tools">{tools}</p>
+          <div className="live-links">
+            <a className="pill" href={site} target="_blank" rel="noopener">Open {name} <ArrowUpRight size={18}/></a>
+            <a className="inline-link" href={`${links.github}/${repo}`} target="_blank" rel="noopener noreferrer"><Github size={18}/> Code</a>
+          </div>
+        </div>
+      </article>
+    })}
+  </div>
+}
+
 export default function Projects() {
   return (
     <section className="section" id="work" aria-labelledby="projects">
       <div className="wrap">
         <h2 className="section-title" id="projects">Projects</h2>
+        <Gallery/>
         <article className="project billing">
           <div className="project-copy copy">
             <span className="project-name">Revenue Assurance Platform</span>

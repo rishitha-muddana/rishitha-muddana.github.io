@@ -4,7 +4,7 @@ My portfolio: where I've worked, what I've built and how to reach me.
 
 **[Open the live site](https://rishitha-muddana.github.io/)**
 
-[![The top of the portfolio](public/share.jpg)](https://rishitha-muddana.github.io/)
+[![An illustrated walk through San Francisco](public/portfolio/san-francisco-day.webp)](https://rishitha-muddana.github.io/)
 
 ## Projects
 
@@ -31,6 +31,6 @@ npm run dev
 
 Then open the address it shows, usually <http://localhost:5173>.
 
-To change the text, edit [`src/data/portfolio.ts`](src/data/portfolio.ts). Every push to `main` publishes the site.
+Edit [`index.html`](index.html) for the page content and search metadata. The styles, fonts, artwork and interactive script are in [`public/portfolio/`](public/portfolio/). The résumé stays at its original address under [`public/assets/`](public/assets/).
 
-Built with React, TypeScript and Vite.
+Run `npm run check` to check the source or `npm run build` to build and check the static site in `dist/`. Every push to `main` publishes that directory to GitHub Pages.

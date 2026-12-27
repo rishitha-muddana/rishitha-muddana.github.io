@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs",
-    "check": "tsc -b",
+    "build": "vite build && node scripts/check-site.mjs dist",
+    "check": "node --check public/portfolio/portfolio.js && node scripts/check-site.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

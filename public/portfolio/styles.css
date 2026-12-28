@@ -232,17 +232,9 @@ h1 path{stroke-dasharray:1;animation:write .85s .25s var(--ease) backwards}
 .more:focus-visible{outline-offset:0}
 
 /* Four projects share a sheet. The tallest sheet sets the track height. */
-.project-head,.project-controls,.project-name,.reader-title{display:flex;align-items:center;gap:8px}
+.project-head,.project-name,.reader-title{display:flex;align-items:center;gap:8px}
 .project-head{justify-content:space-between;margin-bottom:23px}
 .project-head h2{margin:0}
-.page-count{margin-right:5px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.project-controls button{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;color:var(--violet);background:var(--tint);font-size:20px}
-.project-controls button[aria-disabled=true]{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:color-mix(in srgb,var(--copy) 48%,transparent);cursor:default}
-.project-controls button:not([aria-disabled=true]):hover{color:var(--tile);background:var(--violet)}
-.project-controls button:not([aria-disabled=true]):active{transform:scale(.93)}
-.project-window{overflow:clip;margin:-9px;padding:9px;touch-action:pan-y pinch-zoom}
-#project-pages{display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:start;gap:32px;transform:translateX(calc(var(--page,0) * (-100% - 32px) + var(--drag,0px)));transition:transform .5s var(--ease)}
-#project-pages.dragging{transition:none}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:29px 23px}
 .project-grid article{position:relative;min-width:0;outline:2px solid transparent;outline-offset:5px;border-radius:15px;scroll-margin-top:20px}
 .project-grid article:where(:nth-child(3),:only-child):last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:23px}
@@ -258,6 +250,8 @@ h1 path{stroke-dasharray:1;animation:write .85s .25s var(--ease) backwards}
 .project-source{position:relative;display:grid;flex:none;place-items:center;width:34px;height:32px;margin-right:-7px;color:var(--copy);font-size:18px;border-radius:50%}
 .project-source:hover{background:var(--tint);color:var(--violet)}
 .project-copy p{font-size:15px;text-wrap:pretty;line-height:1.48}
+.project-demo{position:relative;display:inline-flex;align-items:center;gap:3px;margin:5px 0 0 -6px;padding:3px 6px;border-radius:8px;color:var(--violet);font-size:14px;font-weight:570}
+.project-demo:hover{background:var(--tint)}
 .drawing{aspect-ratio:360/198;overflow:hidden;position:relative;border-radius:17px;isolation:isolate}
 .machine{pointer-events:none;background:radial-gradient(ellipse at 12% 0%,#f6f9e9,#e2f2e7 43%,#bbd9d2);box-shadow:inset 0 0 0 1px #5146570a}
 .art-reviewer{background:radial-gradient(ellipse at 12% 0%,#fff3ea,#efe6fc 43%,#cabee6)}

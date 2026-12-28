@@ -274,7 +274,7 @@ h1 path{stroke-dasharray:1;animation:write .85s .25s var(--ease) backwards}
 .device-key:focus-visible{outline:2px solid #302052;outline-offset:1px;box-shadow:0 0 0 4px #fffbef}
 @media(hover:hover){.device-key:hover{background:#ffffff2e;box-shadow:inset 0 0 0 1px #fff7}}
 .device-key:active{background:#180e4017}
-/* Pre-rendered views share the same three stages on browsers without WebGL. */
+/* Pre-rendered views share the same three steps on browsers without WebGL. */
 .machine:not(.rendered):after{content:'';position:absolute;inset:0;background:var(--frame,var(--frame0)) center/cover no-repeat}
 .machine[data-step="1"]{--frame:var(--frame1)}
 .machine[data-step="2"]{--frame:var(--frame2)}
@@ -290,7 +290,6 @@ html:has(#reader[open]){overflow:hidden}
 #reader::backdrop{background:#110e225c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .reader-inner{--inset:28px;--above:27px;padding:0 var(--inset) 23px;font-size:15px}
 .reader-inner>.dismiss{position:sticky;top:10px;z-index:3;float:right;right:auto;margin:11px calc(12px - var(--inset)) -45px 0;box-shadow:0 1px 3px #24182c10}
-.stages code{font-size:.91em;color:var(--ink)}
 .byline{display:flex;align-items:center;gap:14px;margin-bottom:24px;margin-right:24px}
 .byline p{font-size:13px;margin:0;color:var(--muted)}
 .byline .object{width:60px;flex:none}
@@ -305,14 +304,9 @@ html:has(#reader[open]){overflow:hidden}
 .reader-note{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--copy);font-size:14px;line-height:1.42;text-wrap:pretty}
 .reader-note i{flex:none;width:39px;aspect-ratio:1;background:url('/portfolio/companion.webp') var(--pose) 0 / 300% 200%}
 #contents .reader-note+section{border-top:1px solid var(--line);padding-top:16px}
-.stages{margin:12px 0 0;list-style:none;padding:0;counter-reset:step}
-.stages li{counter-increment:step}
-.stages button{display:block;width:100%;text-align:left;position:relative;padding:7px 0 9px 35px;font-size:14.5px;line-height:1.45}
-.stages button:before{content:counter(step);display:grid;place-items:center;position:absolute;top:9px;left:0;font:500 12px/1 Mono,monospace;border-radius:50%;width:23px;height:23px;background:var(--hover);color:var(--copy);transition:.2s}
-.stages b{font-size:16px;display:block;margin-bottom:3px}
-.stages span{display:block;color:var(--copy)}
-.stages button:is(:hover,[aria-pressed=true]):before{background:var(--violet);color:var(--bg)}
-.stages button:is(:hover,[aria-pressed=true]) b{color:var(--violet)}
+.read{display:grid;gap:11px;margin:18px 0 0;font-size:15.5px;line-height:1.58;color:var(--copy);text-wrap:pretty}
+.read p{margin:0}
+.read code{font-size:.9em;color:var(--ink)}
 .recipe{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;color:var(--muted);border-top:1px solid var(--line);margin-top:11px;padding-top:14px;font-size:13px}
 .recipe a{display:inline-flex;align-items:center;gap:5px;color:var(--ink)}
 .recipe a:hover{color:var(--violet)}
@@ -528,7 +522,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(var(--safe) + 55px)}
   .location small{font-size:11px}
   .reader-inner{--inset:18px;--above:23px}
   #contents h2{font-size:22px}
-  .stages button{padding-left:31px}
   .sky{width:147.06%;left:-11.76%}
 }
 @media(max-width:359px){

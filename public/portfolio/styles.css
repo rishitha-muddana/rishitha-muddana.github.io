@@ -266,7 +266,8 @@ h1 path{stroke-dasharray:1;animation:write .85s .25s var(--ease) backwards}
 .art-agenda{--sky:#fff1e5;--floor:#f0bac7;--shade:#5d354a}
 .art-tryfirst{--sky:#e4f7ef;--floor:#a5d6cc;--shade:#2b4d54}
 .art-junkmonster{--sky:#edfbd6;--floor:#b4d197;--shade:#314447}
-.machine:is(.art-funded,.art-exposure,.art-agenda,.art-tryfirst,.art-junkmonster){background:radial-gradient(ellipse at 12% 0%,var(--sky),var(--floor))}
+.art-pixeldownloads{--sky:#fff4e6;--floor:#b9cbf4;--shade:#4a3566}
+.machine:is(.art-funded,.art-exposure,.art-agenda,.art-tryfirst,.art-junkmonster,.art-pixeldownloads){background:radial-gradient(ellipse at 12% 0%,var(--sky),var(--floor))}
 :root[data-theme=night] .machine[data-instrument]{background:linear-gradient(130deg,var(--shade,#315756),#212033)}
 :root[data-theme=night] .art-reviewer{--shade:#49426d}
 .machine:before{content:'';position:absolute;inset:17% 2% -40% 9%;background:#15133754;filter:blur(13px);border-radius:30px;z-index:-1}
@@ -562,5 +563,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 calc(var(--safe) + 55px)}
 .art-agenda{--frame0:url("/portfolio/projects/agenda-0.webp");--frame1:url("/portfolio/projects/agenda-1.webp");--frame2:url("/portfolio/projects/agenda-2.webp")}
 .art-tryfirst{--frame0:url("/portfolio/projects/tryfirst-0.webp");--frame1:url("/portfolio/projects/tryfirst-1.webp");--frame2:url("/portfolio/projects/tryfirst-2.webp")}
 .art-junkmonster{--frame0:url("/portfolio/projects/junkmonster-0.webp");--frame1:url("/portfolio/projects/junkmonster-1.webp");--frame2:url("/portfolio/projects/junkmonster-2.webp")}
+.art-pixeldownloads{--frame0:url("/portfolio/projects/pixeldownloads-0.webp");--frame1:url("/portfolio/projects/pixeldownloads-1.webp");--frame2:url("/portfolio/projects/pixeldownloads-2.webp")}
 .art-reviewer{--frame0:url("/portfolio/projects/reviewer-0.webp");--frame1:url("/portfolio/projects/reviewer-1.webp");--frame2:url("/portfolio/projects/reviewer-2.webp")}
 .art-billing{--frame0:url("/portfolio/projects/billing-0.webp");--frame1:url("/portfolio/projects/billing-1.webp");--frame2:url("/portfolio/projects/billing-2.webp")}

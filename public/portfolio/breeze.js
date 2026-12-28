@@ -8,17 +8,11 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const stopped = () => reduced.matches || root.classList.contains('bay-paused')
   const reader = document.querySelector('#reader')
-  const air = document.createElement('div')
-  air.className = 'windfall'
-  air.setAttribute('aria-hidden', 'true')
-  document.body.append(air)
   const pick = (a, b) => a + Math.random() * (b - a)
   const clamp = n => Math.min(1, Math.max(0, n))
-  const pi = Math.PI
   const drafts = new Set()
-  const leaves = new Set()
   let inView = false, running = false, last = 0, windTime = 0, frame
-  let nextGust = .68, gustStart = -10, scrollMark = window.scrollY, lastFall = -500
+  let nextGust = .68, gustStart = -10
 
   // Hair roots, widths and resting curves in the portrait's coordinate system.
   // Each joint is a damped angular spring. Its length never changes.
@@ -110,93 +104,10 @@
     }
   }
 
-  // Paint a folded leaf or a single poppy petal once. Its two halves catch
-  // different amounts of light as it rolls edge-on in the air.
-  function makeLeaf(kind) {
-    const sprite = document.createElement('canvas')
-    sprite.width = sprite.height = 72
-    const pen = sprite.getContext('2d')
-    if (!pen) return
-    const [light, mid, shade] = [
-      ['#fde181','#d9932e','#a55224'], ['#e1df85','#92a451','#536e40'],
-      ['#ffccaa','#f59376','#c65c5c']
-    ][kind]
-    const petal = kind === 2
-    const fill = pen.createLinearGradient(5, 21, 63, 48)
-    fill.addColorStop(0, shade)
-    fill.addColorStop(.39, mid)
-    fill.addColorStop(1, light)
-    pen.fillStyle = fill
-    pen.beginPath()
-    pen.moveTo(10, 43)
-    if (petal) {
-      pen.bezierCurveTo(16, 16, 39, 11, 47, 21)
-      pen.bezierCurveTo(71, 15, 66, 63, 10, 43)
-    } else {
-      pen.bezierCurveTo(20, 7, 48, 28, 67, 21)
-      pen.bezierCurveTo(49, 35, 44, 61, 10, 43)
-    }
-    pen.fill()
-    pen.beginPath()
-    pen.moveTo(10,43)
-    pen.quadraticCurveTo(33,36,petal ? 56 : 67,petal ? 26 : 21)
-    pen.bezierCurveTo(46,38,37,57,10,43)
-    pen.fillStyle = shade + '77'
-    pen.fill()
-    pen.strokeStyle = light
-    pen.lineWidth = 1.6
-    pen.beginPath()
-    pen.moveTo(11,42)
-    pen.quadraticCurveTo(30,37,53,28)
-    pen.stroke()
-    if (!petal) {
-      pen.strokeStyle = shade
-      pen.beginPath()
-      pen.moveTo(2,48)
-      pen.lineTo(15,41)
-      pen.stroke()
-    }
-    return sprite
-  }
-
-  function drift({ x, y, dx, dy, rise, size, duration, delay, kind, margin }) {
-    if (leaves.size >= 8 || stopped()) return
-    const leaf = makeLeaf(kind)
-    if (!leaf) return
-    leaf.style.width = size + 'px'
-    leaf.style.height = size + 'px'
-    air.append(leaf)
-    const phase = pick(0, 6.28)
-    const turn = pick(1.6, 2.8) * pi
-    const frames = []
-    for (let k = 0; k <= 60; k++) {
-      const t = k / 60
-      const arc = Math.sin(t * pi)
-      const flutter = Math.sin(t * turn * 1.7 + phase)
-      const a = x + dx * (1 - (1-t) ** 1.8) + (margin ? 27 : 14) * arc * flutter
-      const b = y + dy * (.3*t + .7*t*t) - rise * arc + 10 * arc * Math.cos(turn*t*2 + phase)
-      const roll = Math.cos(t * turn + phase) * 62 + 15
-      const spin = 22 + t * 110 * Math.sign(dx) + flutter * 43
-      frames.push({
-        transform: 'translate3d(' + a + 'px,' + b + 'px,0) perspective(90px) rotate(' +
-          spin + 'deg) rotateX(' + roll + 'deg) rotateY(' + (t*240+phase*30) + 'deg)',
-        opacity: Math.min(1, t*8, (1-t)*4) * (margin ? .78 : .94)
-      })
-    }
-    const animation = leaf.animate(frames, { duration, delay, fill: 'both' })
-    leaves.add(animation)
-    animation.onfinish = animation.oncancel = () => {
-      leaves.delete(animation)
-      leaf.remove()
-    }
-  }
-
   function blow() {
     if (!running || windTime - gustStart < 4.25) return
     gustStart = windTime
     nextGust = windTime + pick(8, 12)
-    const box = bay.getBoundingClientRect()
-    const w = box.width, h = box.height
     for (const [i, line] of bay.querySelectorAll('.air path').entries()) {
       const sweep = line.animate([
         { strokeDashoffset: .3, opacity: 0 },
@@ -206,20 +117,6 @@
       ], { duration: i ? 1100 : 1810, delay: i ? 240 : 0 })
       drafts.add(sweep)
       sweep.onfinish = () => drafts.delete(sweep)
-    }
-    // The first leaves pass over the bay. The next ones lift off the flowers
-    // and keep moving beyond the painted border into the page margins.
-    for (let i = 0; i < 5; i++) {
-      const far = i < 2, near = i === 2
-      drift({
-        x: box.left + w * (far ? pick(.08,.22) : near ? .47 : pick(.76,.91)),
-        y: box.top + h * (far ? pick(.39,.56) : pick(.78,.89)),
-        dx: far ? w * .56 : near ? w * .33 : w * .17 + 29,
-        dy: far ? h * .20 : pick(92, 206),
-        rise: h * (far ? .21 : pick(.24,.47)),
-        size: far ? pick(12,17) : near ? 20 : pick(18,25),
-        duration: pick(3240, 4820), delay: i * 212, kind: [1,0,2,0,1][i]
-      })
     }
   }
 
@@ -241,30 +138,12 @@
       last = performance.now()
       frame = requestAnimationFrame(tick)
     }
-    for (const motion of [...drafts, ...leaves]) {
+    for (const motion of drafts) {
       if (reduced.matches) motion.cancel()
       else if (pause) motion.pause()
       else motion.play()
     }
     if (reduced.matches) drafts.clear()
-  }
-  function fall() {
-    const down = scrollY > scrollMark
-    if (!down) scrollMark = scrollY
-    if (stopped() || reader.open || !down || performance.now() - lastFall < 420) return
-    if (scrollY - scrollMark < (scrollMark < 10 ? 48 : 245)) return
-    lastFall = performance.now()
-    scrollMark = scrollY
-    const edge = Math.random() < .5 ? -1 : 1
-    const room = Math.max(20, (innerWidth - 760) / 2)
-    const gutter = Math.min(innerWidth * .19, room * .68)
-    const x = edge < 0 ? gutter : innerWidth - gutter - 11
-    drift({
-      x, y: pick(-20, 18), dx: -edge * pick(9, Math.max(19,gutter*.75)),
-      dy: Math.min(670, innerHeight * pick(.53, .85)), rise: 12,
-      size: innerWidth < 650 ? pick(14,18) : pick(17,24), duration: pick(3450, 4950),
-      delay: 0, margin: true, kind: Math.floor(Math.random()*3)
-    })
   }
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting
@@ -273,7 +152,6 @@
   new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class'] })
   new MutationObserver(refresh).observe(reader, { attributes: true, attributeFilter: ['open'] })
   document.addEventListener('visibilitychange', refresh)
-  window.addEventListener('scroll', fall, { passive: true })
   bay.addEventListener('pointerdown', event => {
     if (!event.target.closest('button')) blow()
   }, { passive: true })

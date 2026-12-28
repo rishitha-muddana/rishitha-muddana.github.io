@@ -30,7 +30,10 @@
   <link rel="icon" type="image/webp" href="/portfolio/rishitha-icon.webp">
   <script>try{const color=localStorage.getItem('rm-sky');document.documentElement.dataset.theme=color||(matchMedia('(prefers-color-scheme:dark)').matches?'night':'day')}catch{}</script>
   <link rel="stylesheet" href="/portfolio/styles.css">
+  <link rel="stylesheet" href="/portfolio/motion.css">
+  <script defer src="/portfolio/guide.js"></script>
   <script defer src="/portfolio/portfolio.js"></script>
+  <script defer src="/portfolio/breeze.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -97,7 +100,14 @@
           <img src="/portfolio/golden-gate-night.webp" alt="" width="2004" height="668" fetchpriority="high">
         </div>
         <canvas aria-hidden="true"></canvas>
-        <img class="outcrop" src="/portfolio/rishitha-at-the-bay.webp" width="1000" height="625" alt="Rishitha with an iced matcha and her camera, looking out over the Golden Gate Bridge." fetchpriority="high">
+        <div class="outcrop">
+          <canvas class="hair" width="500" height="270" aria-hidden="true"></canvas>
+          <img src="/portfolio/rishitha-at-the-bay.webp" width="1000" height="625" alt="Rishitha with an iced matcha and her camera, looking out over the Golden Gate Bridge." fetchpriority="high">
+        </div>
+        <svg class="air" viewBox="0 0 960 320" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#fff9da" stroke-linecap="round">
+          <path pathLength="1" d="M20 172C165 205 245 138 322 120C396 103 412 160 372 157C317 153 362 55 606 81"/>
+          <path pathLength="1" d="M117 193C204 187 261 141 333 134"/>
+        </svg>
         <span class="bay-flight" aria-hidden="true">
           <span class="visitor" aria-hidden="true">
             <svg class="butterfly" viewBox="0 0 48 48" fill="#412130">
@@ -138,7 +148,44 @@
       <h1 id="name">Hi, I’m <span>Rishitha<svg aria-hidden="true" viewBox="0 0 156 12" preserveAspectRatio="none"><path pathLength="1" d="M3 9 Q76 -1 153 5 Q118 4 76 10" /></svg></span> Muddana</h1>
       <span class="wave-slot">
         <button id="wave" type="button" aria-label="Explore with Rishitha" aria-expanded="false" aria-controls="companion-note">
+          <svg class="outfit" aria-hidden="true" viewBox="0 0 100 148" stroke="#442f2d" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">
+            <defs>
+              <linearGradient id="denim" x2=".8" y2=".35">
+                <stop stop-color="#a8c6df"/><stop offset=".45" stop-color="#7398bd"/><stop offset="1" stop-color="#516c94"/>
+              </linearGradient>
+              <linearGradient id="cotton" x2=".7" y2=".9">
+                <stop stop-color="#fffae8"/><stop offset=".55" stop-color="#fff3db"/><stop offset="1" stop-color="#dec1a5"/>
+              </linearGradient>
+              <g id="little-leg">
+                <path fill="url(#denim)" d="M33 115H50L48 139H31Q29 126 33 115Z"/>
+                <path fill="#abc7e0" d="M30 133L48 134V139H30Z" stroke-width="1.7"/>
+                <path fill="#fff7e2" d="M32 137Q26 137 24 142Q22 147 29 147H46Q49 144 46 138Z"/>
+                <path d="M25 144H47M31 138L34 141" fill="none" stroke="#aa7f62" stroke-width="1.6"/>
+              </g>
+              <g id="little-arm">
+                <path fill="#f6b98f" d="M30 97Q29 103 23 107Q17 109 19 115Q21 120 27 117Q32 115 31 111L39 102Z"/>
+                <path fill="url(#cotton)" d="M41 84C30 84 29 91 25 99L37 106L44 97Z"/>
+                <path fill="none" stroke="#b9876e" stroke-width="1.6" d="M28 96L37 101M24 111L27 109"/>
+              </g>
+            </defs>
+            <g class="stride left-leg"><use href="#little-leg"/></g>
+            <g class="stride right-leg"><use href="#little-leg" transform="translate(100) scale(-1 1)"/></g>
+            <g class="sleeve left-arm"><use href="#little-arm"/></g>
+            <g class="sleeve right-arm"><use href="#little-arm" transform="translate(100) scale(-1 1)"/></g>
+            <path fill="url(#denim)" d="M33 109H67L69 122L51 123H48L31 122Z"/>
+            <path d="M50 116V122M34 115L39 112M66 115L61 112" stroke="#465472" fill="none" stroke-width="1.7"/>
+            <path fill="url(#cotton)" d="M34 88Q50 78 66 88L65 101Q70 106 66 111Q54 115 33 111Q30 108 34 103Z"/>
+            <path d="M34 103L39 105M63 106L65 104" fill="none" stroke="#c19a81" stroke-width="1.7"/>
+            <circle cx="50" cy="99" r="1.4" fill="#906445" stroke="none"/>
+            <path fill="#925733" d="M33 111Q50 114 67 111V116Q50 119 33 116Z"/>
+            <rect x="46" y="112" width="8" height="6" rx="2" fill="#f4c15d" stroke-width="1.65"/>
+          </svg>
           <span class="face"><img src="/portfolio/rishitha-icon.webp" alt="" width="68" height="68"><i aria-hidden="true"></i></span>
+          <svg class="reaction" viewBox="0 0 32 30" aria-hidden="true">
+            <path class="shine" fill="#ffbf4c" stroke="#ae652b" stroke-width=".8" d="M11 1Q12 11 21 12Q12 13 11 24Q10 13 1 12Q10 11 11 1Z"/>
+            <path class="love" fill="#f58285" stroke="#a73750" stroke-width="1.3" d="M12 7C6-1-4 9 12 21C29 9 18-1 12 7Z"/>
+            <path fill="var(--violet)" d="M25 14Q26 21 31 21Q26 22 25 28Q24 22 19 21Q24 21 25 14Z"/>
+          </svg>
           <span class="perch" aria-hidden="true"></span>
         </button>
       </span>

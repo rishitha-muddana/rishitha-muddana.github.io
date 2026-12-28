@@ -1,0 +1,212 @@
+/* The art and the hair share the original 1000 x 625 foreground coordinates. */
+.outcrop img { position: relative; width: 100%; height: 100% }
+.hair { position: absolute; top: 0; left: 39%; width: 50%; height: 43.2% }
+.vista .air { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.air path { opacity: 0; stroke-width: 1.3; stroke-dasharray: .20 1.1 }
+.air path + path { stroke-width: .85; stroke-dasharray: .36 1.1 }
+.windfall { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 4 }
+.windfall canvas { position: absolute; left: 0; top: 0; will-change: transform }
+.bay-paused .windfall, .bay-paused .air { visibility: hidden }
+
+/* Keep the top edge of the dock still, even when a button springs up. */
+.dock {
+  --size: clamp(30px, 10.4vw, 41px);
+  --gap: clamp(0px, 4vw - 13px, 5px);
+  position: fixed;
+  z-index: 12;
+  left: 50%;
+  bottom: calc(13px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.rail {
+  display: flex;
+  padding: 4px;
+  background: var(--glass);
+  border: 1px solid color-mix(in srgb, var(--line) 66%, transparent);
+  border-radius: 28px;
+  box-shadow: var(--lift), inset 0 1px 0 #fff2;
+  backdrop-filter: blur(23px);
+  -webkit-backdrop-filter: blur(23px);
+}
+.destinations { position: relative; display: flex; gap: var(--gap); margin-right: 11px }
+.destinations::after {
+  content: "";
+  position: absolute;
+  inset: 7px -6px 7px auto;
+  width: 1px;
+  background: var(--line);
+}
+.destinations::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-radius: 50%;
+  background: var(--tint);
+  width: var(--size);
+  height: var(--size);
+  transform: translateX(calc(var(--n, 0) * (var(--size) + var(--gap))));
+  transition: transform .45s var(--ease), background .3s;
+}
+.dock :is(a,button) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  color: var(--copy);
+  outline-offset: -2px;
+}
+.dock a[aria-current] { color: var(--accent) }
+.dock a[aria-current] .icon { fill: color-mix(in srgb, var(--accent) 9%, transparent) }
+.dock .icon { width: 19px; height: 19px; transition: transform .32s var(--ease) }
+.dock .peek { color: var(--violet) }
+.dock .peek:not([aria-current]) { background: var(--hover) }
+.dock .peek .icon { transform: translateY(-2px) scale(1.12) rotate(-6deg); animation: greet .46s ease-out }
+.dock :is(a,button):active { scale: .95 }
+.dock span {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 6px 10px;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  box-shadow: var(--lift);
+  border-radius: 13px;
+  opacity: 0;
+  translate: 0 4px;
+  transition: opacity .12s, translate .22s var(--ease);
+}
+.is-away .dock span { left: calc(50% + 31px); bottom: calc(100% + 20px) }
+.is-away .dock :is(a:nth-child(n+5),button) span { left: auto; right: calc(50% + 31px) }
+.dock.open .peek span { opacity: 1; translate: 0; transition-delay: .26s }
+html:not(.is-away):has(.dock.open .peek) .explore { opacity: 0 }
+.is-away .dock::before {
+  content: "";
+  position: absolute;
+  inset: -83px -48px -18px;
+  background: radial-gradient(ellipse at 50% 80%, var(--bg) 17%, transparent 74%);
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes greet {
+  0% { transform: none }
+  34% { transform: translateY(-3px) scale(1.18) rotate(-12deg) }
+  68% { transform: translateY(-1px) scale(1.08) rotate(6deg) }
+}
+
+/* The greeting and the walker are the same button. Feet pivot at the hip. */
+#wave {
+  --swing: 0deg;
+  --lift-l: 0px;
+  --lift-r: 0px;
+  --tilt: 0deg;
+  transform-origin: 50% 34%;
+  transition: filter .3s;
+}
+#wave .outfit, #wave .reaction { position: absolute; pointer-events: none }
+.outfit {
+  width: 100%;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  opacity: 0;
+  transform: scaleY(.1);
+  transform-origin: 50% 57%;
+  transition: opacity .12s, transform .23s var(--ease);
+}
+.is-away #wave {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: clamp(42px, 6.6vw, 50px);
+  aspect-ratio: 100/148;
+  z-index: 16;
+  filter: drop-shadow(0 1.5px 1.25px #3a20452e);
+}
+.is-away #wave .outfit { opacity: 1; transform: none; transition-delay: .05s }
+.is-away #wave .face {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 50% 80%;
+  rotate: var(--tilt);
+}
+.is-away .face :is(i,img) { animation: none }
+.is-away .perch { width: 31%; left: 89%; top: 5% }
+.is-away #wave::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  width: 56%;
+  height: 4px;
+  background: radial-gradient(ellipse, #40223547, transparent 70%);
+  z-index: -1;
+}
+.is-away #wave::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--bg) 35%, transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+#wave.leaping::before,
+#wave.leaping::after { opacity: 0 }
+#wave.leaping { pointer-events: none }
+#wave .left-leg { transform-origin: 41px 119px; transform: translateY(var(--lift-l)) rotate(var(--swing)) }
+#wave .right-leg { transform-origin: 59px 119px; transform: translateY(var(--lift-r)) rotate(calc(-1 * var(--swing))) }
+.sleeve { transition: rotate .24s var(--ease) }
+.left-arm { transform-origin: 38px 89px; rotate: calc(-.68 * var(--swing)) }
+.right-arm { transform-origin: 62px 89px; rotate: calc(.68 * var(--swing)) }
+/* For poses with a prop, tuck the matching forearm behind its illustrated hand. */
+#wave:is([data-pose="projects"],[data-pose="about"]) .left-arm { rotate: 121deg }
+#wave:is([data-pose="home"],[data-pose="contact"],[data-pose="tools"]) .right-arm { rotate: -118deg }
+#wave[data-pose="experience"] .left-arm { rotate: 84deg }
+#wave[data-pose="education"] .sleeve { animation: cheer .55s ease-in-out }
+#wave[data-pose="education"] .right-arm { animation-name: salute }
+#wave.leaping .left-arm { rotate: 55deg }
+#wave.leaping .right-arm { rotate: -55deg }
+@keyframes cheer { 42% { rotate: 90deg } }
+@keyframes salute { 42% { rotate: -90deg } }
+.reaction { opacity: 0; width: 39%; top: 7%; right: 91%; overflow: visible }
+.reaction .love, #wave[data-pose="contact"] .shine { display: none }
+#wave[data-pose="contact"] .love { display: block }
+#wave[data-pose="about"] .reaction { top: 23%; right: 62%; filter: drop-shadow(0 0 3px white) }
+#wave[data-pose="about"] .shine { fill: white; stroke: #ffdda1 }
+#wave[data-pose="tools"] .reaction { top: 20%; right: 50% }
+#wave[data-pose="projects"] .reaction { top: 23%; right: 65% }
+#wave[data-pose="experience"] .reaction { top: 40%; right: 80% }
+:root:not(.is-away) #wave .reaction { top: -9%; right: -12% }
+.is-away #wave:focus-visible { outline-offset: 1px; border-radius: 16px }
+
+@media (min-width: 760px) {
+  .intro { padding-bottom: max(139px, min(32svh - 85px, 300px)) }
+  .explore { bottom: max(100px, min(12svh, 34svh - 220px)) }
+  .dock { --size: 42px; --gap: 5px }
+}
+@media (max-width: 759px), (max-height: 410px) {
+  .dock span { display: none }
+  .is-away .dock::before { inset-inline: 0 }
+}
+@media (min-width: 760px) and (min-height: 621px) and (max-height: 760px) {
+  .vista { max-width: min(132svh, calc(240svh - 655px)) }
+}
+@media (max-height: 620px) {
+  .dock { --size: min(9.9vw, 36px); bottom: calc(9px + env(safe-area-inset-bottom, 0px)) }
+  .is-away #wave { width: 39px }
+  .intro { padding-bottom: max(111px, var(--safe)) }
+  .explore { bottom: max(61px, var(--safe) - 20px) }
+}
+@media (max-height: 410px) {
+  .dock { --size: min(9vw, 32px) }
+  .is-away #wave { width: 34px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .windfall, .hair { display: none }
+  .dock .peek .icon { transform: none }
+}

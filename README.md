@@ -12,6 +12,7 @@ Each project has its own repository and its own live site. None of their code is
 
 | Project | What it does | Live site | Code |
 | --- | --- | --- | --- |
+| AI Data Profiler | Gives AI a summary of a huge table so it can catch fields that look alike but mean different things | [Open](https://rishitha-muddana.github.io/ai-data-profiler/) | [ai-data-profiler](https://github.com/rishitha-muddana/ai-data-profiler) |
 | Pixel Downloads | A browser extension that builds a pixel character while your file downloads | [Open](https://rishitha-muddana.github.io/pixel-downloads/) | [pixel-downloads](https://github.com/rishitha-muddana/pixel-downloads) |
 | Junk Monster | A terminal game that cleans up duplicate files, big files and slow programs | [Open](https://rishitha-muddana.github.io/junkmonster/) | [junkmonster](https://github.com/rishitha-muddana/junkmonster) |
 | Try First | Tests an AI model's plan in a small pretend version before you trust it | [Open](https://rishitha-muddana.github.io/tryfirst/) | [tryfirst](https://github.com/rishitha-muddana/tryfirst) |

@@ -9,6 +9,14 @@ function attachDockGuide(button, reduced, placeHint) {
   const head = button.querySelector('.face')
   const expression = head.querySelector('i')
   const accent = button.querySelector('.reaction')
+  // Screen sides. The portrait and laptop grip supply the busy hands.
+  // Only free arms can swing or wave.
+  const leftArm = button.querySelector('.left-arm')
+  const rightArm = button.querySelector('.right-arm')
+  const freeArms = {
+    home: [leftArm], experience: [], projects: [rightArm], tools: [leftArm],
+    education: [leftArm, rightArm], about: [], contact: [leftArm]
+  }
   const standing = () => root.classList.contains('is-away')
   const still = () => reduced.matches || root.classList.contains('bay-paused')
   const clamp = value => Math.max(0, Math.min(1, value))
@@ -32,15 +40,17 @@ function attachDockGuide(button, reduced, placeHint) {
     const pose = button.dataset.pose
     const happy = pose === 'education'
     wave?.cancel()
-    if (standing()) {
-      const freeHand = ['projects','about','experience'].includes(pose) ? 'right' : 'left'
-      const sign = freeHand === 'right' ? -1 : 1
-      wave = button.querySelector('.' + freeHand + '-arm').animate(
+    const [freeArm] = freeArms[pose]
+    if (standing() && freeArm) {
+      const sign = freeArm === rightArm ? -1 : 1
+      wave = freeArm.animate(
         [0, 66, 42, 64, 0].map(angle => ({ rotate: sign * angle + 'deg' })),
         { duration: 640, easing: 'ease-in-out' }
       )
     }
-    nod = head.animate([
+    // Move the grip with the prop when neither arm is free.
+    const greeting = standing() && !freeArm ? button : head
+    nod = greeting.animate([
       { translate: '0 0', rotate: '0deg' },
       { translate: happy ? '0 -3px' : '0 -1.5px', rotate: happy ? '8deg' : '-6deg', offset: .36 },
       { translate: '0 0', rotate: '2deg', offset: .72 },
@@ -59,7 +69,12 @@ function attachDockGuide(button, reduced, placeHint) {
     const cell = i > 0 && i < sections.length ? i - 1 : -1
     const name = sections[cell + 1].id
     if (button.dataset.pose === name) return
+    wave?.cancel()
+    nod?.cancel()
     button.dataset.pose = name
+    for (const arm of [leftArm, rightArm]) {
+      arm.style.display = freeArms[name].includes(arm) ? '' : 'none'
+    }
     head.classList.toggle('alternate', cell >= 0)
     if (cell >= 0) {
       expression.style.backgroundPosition = (cell % 3 * 50) + '% ' + (Math.floor(cell / 3) * 100) + '%'

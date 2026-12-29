@@ -161,10 +161,13 @@ html:not(.is-away):has(.dock.open .peek) .explore { opacity: 0 }
 .sleeve { transition: rotate .24s var(--ease) }
 .left-arm { transform-origin: 38px 89px; rotate: calc(-.68 * var(--swing)) }
 .right-arm { transform-origin: 62px 89px; rotate: calc(.68 * var(--swing)) }
-/* For poses with a prop, tuck the matching forearm behind its illustrated hand. */
-#wave:is([data-pose="projects"],[data-pose="about"]) .left-arm { rotate: 121deg }
-#wave:is([data-pose="home"],[data-pose="contact"],[data-pose="tools"]) .right-arm { rotate: -118deg }
-#wave[data-pose="experience"] .left-arm { rotate: 84deg }
+/* The raised sleeves meet the wrists already drawn in the portrait. */
+#wave :is(.held-left, .held-right, .bent-right, .laptop-grip) { display: none }
+#wave:is([data-pose="projects"], [data-pose="about"]) .held-left,
+#wave:is([data-pose="home"], [data-pose="contact"]) .held-right,
+#wave:is([data-pose="tools"], [data-pose="about"]) .bent-right,
+#wave[data-pose="experience"] .laptop-grip { display: inline }
+#wave[data-pose="tools"] .bent-right { transform-origin: 72px 88px; transform: scaleX(.86) }
 #wave[data-pose="education"] .sleeve { animation: cheer .55s ease-in-out }
 #wave[data-pose="education"] .right-arm { animation-name: salute }
 #wave.leaping .left-arm { rotate: 55deg }

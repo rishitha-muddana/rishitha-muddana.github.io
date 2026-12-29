@@ -56,8 +56,6 @@ export function About() {
             <summary>Education <Plus aria-hidden="true"/></summary>
             <h3>MS in Data Science and Business Analytics</h3>
             <p>University of North Carolina at Charlotte, 2020 to 2021</p>
-            <h3>BTech in Computer Science</h3>
-            <p>Gandhi Institute of Technology and Management, 2015 to 2019</p>
           </details>
           <details>
             <summary>Technical skills <Plus aria-hidden="true"/></summary>

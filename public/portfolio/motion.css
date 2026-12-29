@@ -97,25 +97,22 @@ html:not(.is-away):has(.dock.open .peek) .explore { opacity: 0 }
   68% { transform: translateY(-1px) scale(1.08) rotate(6deg) }
 }
 
-/* The greeting and the walker are the same button. Feet pivot at the hip. */
+/* Keep the name portrait out of the walker. Its pointer tracking is independent. */
 #wave {
   --swing: 0deg;
   --lift-l: 0px;
   --lift-r: 0px;
-  --tilt: 0deg;
   transform-origin: 50% 34%;
   transition: filter .3s;
 }
-#wave .outfit, #wave .reaction { position: absolute; pointer-events: none }
-.outfit {
+#wave .walker, #wave .reaction { position: absolute; pointer-events: none }
+#wave .walker {
+  display: none;
+  inset: 0 auto auto 0;
   width: 100%;
-  top: 0;
-  left: 0;
+  height: auto;
+  transform-origin: 50% 99.5%;
   overflow: visible;
-  opacity: 0;
-  transform: scaleY(.1);
-  transform-origin: 50% 57%;
-  transition: opacity .12s, transform .23s var(--ease);
 }
 .is-away #wave {
   position: fixed;
@@ -126,14 +123,15 @@ html:not(.is-away):has(.dock.open .peek) .explore { opacity: 0 }
   z-index: 16;
   filter: drop-shadow(0 1.5px 1.25px #3a20452e);
 }
-.is-away #wave .outfit { opacity: 1; transform: none; transition-delay: .05s }
-.is-away #wave .face {
+/* Keep the same whole figure in both directions of the jump, including landing. */
+:is(.is-away #wave, #wave.leaping) .walker { display: block }
+:is(.is-away #wave, #wave.leaping) .face {
+  visibility: hidden;
   position: absolute;
   inset: 0 auto auto 0;
-  transform-origin: 50% 80%;
-  rotate: var(--tilt);
+  transform: none !important;
 }
-.is-away .face :is(i,img) { animation: none }
+:is(.is-away #wave, #wave.leaping) .face :is(i,img) { animation: none }
 .is-away .perch { width: 31%; left: 89%; top: 5% }
 .is-away #wave::after {
   content: "";
@@ -153,27 +151,32 @@ html:not(.is-away):has(.dock.open .peek) .explore { opacity: 0 }
   pointer-events: none;
   z-index: -1;
 }
-#wave.leaping::before,
-#wave.leaping::after { opacity: 0 }
+#wave.leaping::before, #wave.leaping::after { opacity: 0 }
 #wave.leaping { pointer-events: none }
-#wave .left-leg { transform-origin: 41px 119px; transform: translateY(var(--lift-l)) rotate(var(--swing)) }
-#wave .right-leg { transform-origin: 59px 119px; transform: translateY(var(--lift-r)) rotate(calc(-1 * var(--swing))) }
-.sleeve { transition: rotate .24s var(--ease) }
-.left-arm { transform-origin: 38px 89px; rotate: calc(-.68 * var(--swing)) }
-.right-arm { transform-origin: 62px 89px; rotate: calc(.68 * var(--swing)) }
-/* The raised sleeves meet the wrists already drawn in the portrait. */
-#wave :is(.held-left, .held-right, .bent-right, .laptop-grip) { display: none }
-#wave:is([data-pose="projects"], [data-pose="about"]) .held-left,
-#wave:is([data-pose="home"], [data-pose="contact"]) .held-right,
-#wave:is([data-pose="tools"], [data-pose="about"]) .bent-right,
-#wave[data-pose="experience"] .laptop-grip { display: inline }
-#wave[data-pose="tools"] .bent-right { transform-origin: 72px 88px; transform: scaleX(.86) }
-#wave[data-pose="education"] .sleeve { animation: cheer .55s ease-in-out }
-#wave[data-pose="education"] .right-arm { animation-name: salute }
-#wave.leaping .left-arm { rotate: 55deg }
-#wave.leaping .right-arm { rotate: -55deg }
-@keyframes cheer { 42% { rotate: 90deg } }
-@keyframes salute { 42% { rotate: -90deg } }
+
+/* The viewBox is 100 x 148. Legs articulate at the hips, arms at the shoulders.
+   Neither pointer motion nor changing a prop transforms a separate face layer. */
+.walker .step-left { transform-origin: 41px 113px; transform: translateY(var(--lift-l)) rotate(var(--swing)) }
+.walker .step-right { transform-origin: 59px 113px; transform: translateY(var(--lift-r)) rotate(calc(-1 * var(--swing))) }
+.walker .relaxed-left { transform-origin: 34px 84px; rotate: calc(-.85 * var(--swing)) }
+.walker .relaxed-right { transform-origin: 66px 84px; rotate: calc(.85 * var(--swing)) }
+.walker .waving-arm { transform-origin: 74px 94px }
+.walker :is(.hello-pose,.laptop-pose,.search-pose,.thought-pose,.grad-pose,.camera-pose,.letter-pose,.happy-left,.happy-right,.small-smile) { display: none }
+[data-pose="home"] .walker .hello-pose,
+[data-pose="experience"] .walker .laptop-pose,
+[data-pose="projects"] .walker .search-pose,
+[data-pose="tools"] .walker .thought-pose,
+[data-pose="education"] .walker .grad-pose,
+[data-pose="about"] .walker .camera-pose,
+[data-pose="contact"] .walker .letter-pose { display: inline }
+#wave:not([data-pose="home"],[data-pose="tools"],[data-pose="education"],[data-pose="contact"]) .relaxed-left,
+#wave:not([data-pose="projects"],[data-pose="education"]) .relaxed-right { display: none }
+#wave:is([data-pose="experience"],[data-pose="tools"]) .smile,
+#wave[data-pose="education"] .eye-left,
+#wave:is([data-pose="education"],[data-pose="about"],[data-pose="contact"]) .eye-right { display: none }
+#wave:is([data-pose="experience"],[data-pose="tools"]) .small-smile,
+#wave[data-pose="education"] .happy-left,
+#wave:is([data-pose="education"],[data-pose="about"],[data-pose="contact"]) .happy-right { display: inline }
 .reaction { opacity: 0; width: 39%; top: 7%; right: 91%; overflow: visible }
 .reaction .love, #wave[data-pose="contact"] .shine { display: none }
 #wave[data-pose="contact"] .love { display: block }

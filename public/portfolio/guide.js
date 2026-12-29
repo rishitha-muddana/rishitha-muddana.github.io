@@ -9,14 +9,8 @@ function attachDockGuide(button, reduced, placeHint) {
   const head = button.querySelector('.face')
   const expression = head.querySelector('i')
   const accent = button.querySelector('.reaction')
-  // Screen sides. The portrait and laptop grip supply the busy hands.
-  // Only free arms can swing or wave.
-  const leftArm = button.querySelector('.left-arm')
-  const rightArm = button.querySelector('.right-arm')
-  const freeArms = {
-    home: [leftArm], experience: [], projects: [rightArm], tools: [leftArm],
-    education: [leftArm, rightArm], about: [], contact: [leftArm]
-  }
+  const walker = button.querySelector('.walker')
+  const wavingArm = walker.querySelector('.waving-arm')
   const standing = () => root.classList.contains('is-away')
   const still = () => reduced.matches || root.classList.contains('bay-paused')
   const clamp = value => Math.max(0, Math.min(1, value))
@@ -30,7 +24,7 @@ function attachDockGuide(button, reduced, placeHint) {
       const box = item.getBoundingClientRect()
       return box.left + box.width / 2
     })
-    size = button.offsetWidth
+    size = parseFloat(getComputedStyle(button).width)
   }
 
   function gesture() {
@@ -40,20 +34,18 @@ function attachDockGuide(button, reduced, placeHint) {
     const pose = button.dataset.pose
     const happy = pose === 'education'
     wave?.cancel()
-    const [freeArm] = freeArms[pose]
-    if (standing() && freeArm) {
-      const sign = freeArm === rightArm ? -1 : 1
-      wave = freeArm.animate(
-        [0, 66, 42, 64, 0].map(angle => ({ rotate: sign * angle + 'deg' })),
+    if (standing() && pose === 'home') {
+      wave = wavingArm.animate(
+        [0, 8, -9, 7, 0].map(angle => ({ rotate: angle + 'deg' })),
         { duration: 640, easing: 'ease-in-out' }
       )
     }
-    // Move the grip with the prop when neither arm is free.
-    const greeting = standing() && !freeArm ? button : head
+    // Gesture around the soles. Rotating the translated button would also move it off its stop.
+    const greeting = standing() ? walker : head
     nod = greeting.animate([
       { translate: '0 0', rotate: '0deg' },
-      { translate: happy ? '0 -3px' : '0 -1.5px', rotate: happy ? '8deg' : '-6deg', offset: .36 },
-      { translate: '0 0', rotate: '2deg', offset: .72 },
+      { translate: happy ? '0 -3px' : '0 -1px', rotate: happy ? '3deg' : '-2deg', offset: .36 },
+      { translate: '0 0', rotate: '1deg', offset: .72 },
       { translate: '0 0', rotate: '0deg' }
     ], { duration: 440, easing: 'ease-in-out' })
     sparkle = accent.animate([
@@ -72,9 +64,6 @@ function attachDockGuide(button, reduced, placeHint) {
     wave?.cancel()
     nod?.cancel()
     button.dataset.pose = name
-    for (const arm of [leftArm, rightArm]) {
-      arm.style.display = freeArms[name].includes(arm) ? '' : 'none'
-    }
     head.classList.toggle('alternate', cell >= 0)
     if (cell >= 0) {
       expression.style.backgroundPosition = (cell % 3 * 50) + '% ' + (Math.floor(cell / 3) * 100) + '%'
@@ -152,11 +141,10 @@ function attachDockGuide(button, reduced, placeHint) {
   function request() {
     if (!frame && (standing() || flight)) frame = requestAnimationFrame(move)
   }
-  function legs(angle, left, right, tilt) {
+  function legs(angle, left, right) {
     button.style.setProperty('--swing', angle.toFixed(2) + 'deg')
     button.style.setProperty('--lift-l', -left.toFixed(2) + 'px')
     button.style.setProperty('--lift-r', -right.toFixed(2) + 'px')
-    button.style.setProperty('--tilt', tilt.toFixed(2) + 'deg')
   }
 
   function move(now) {
@@ -178,7 +166,7 @@ function attachDockGuide(button, reduced, placeHint) {
       centerY = flight.y + (endY - flight.y) * t - arc * flight.height
       lean = Math.sign(endX - flight.x) * 8 * Math.sin(2 * Math.PI * t)
       scale = 1 + (flight.width / size - 1) * (1 - across)
-      legs(24 * arc, 6 * arc, 1 * arc, -lean * .5)
+      legs(10 * arc, 4 * arc, 2 * arc)
       if (t === 1) {
         flight = null
         button.classList.remove('leaping')
@@ -189,9 +177,9 @@ function attachDockGuide(button, reduced, placeHint) {
           return
         }
         if (!still()) {
-          button.animate([
-            { scale: '1' }, { scale: '1.07 .90', offset: .24 },
-            { scale: '.98 1.04', offset: .61 }, { scale: '1' }
+          walker.animate([
+            { scale: '1' }, { scale: '1.035 .96', offset: .24 },
+            { scale: '.99 1.02', offset: .61 }, { scale: '1' }
           ], { duration: 275, easing: 'ease-out' })
           gesture()
         }
@@ -205,9 +193,10 @@ function attachDockGuide(button, reduced, placeHint) {
       stride += Math.abs(step) * Math.PI / 13
       const foot = Math.sin(stride) * pace
       const lift = Math.cos(stride) * pace
-      shift = -1.6 * Math.abs(lift)
-      lean = Math.sign(step) * 4 * pace
-      legs(foot * 19, Math.max(0, lift * 6), Math.max(0, -lift * 6), -lean * .48)
+      shift = -.3 * Math.abs(lift)
+      lean = Math.sign(step) * 2 * pace
+      // Open the step farther than it closes so the shoes never cross.
+      legs(3 * pace + foot * 5, Math.max(0, lift * 4), Math.max(0, -lift * 4))
     }
     if (standing()) {
       button.style.transform = 'translate3d(' + (x - size / 2) + 'px,' +
@@ -222,6 +211,8 @@ function attachDockGuide(button, reduced, placeHint) {
   }
 
   function jump(away, animate) {
+    wave?.cancel()
+    nod?.cancel()
     const from = head.getBoundingClientRect()
     root.classList.toggle('is-away', away)
     button.style.transform = ''
@@ -235,7 +226,7 @@ function attachDockGuide(button, reduced, placeHint) {
     cancelAnimationFrame(frame)
     frame = 0
     button.classList.remove('leaping')
-    legs(0, 0, 0, 0)
+    legs(0, 0, 0)
     x = target()
     if (animate && !still() && from.bottom > 0 && from.top < innerHeight) {
       flight = {

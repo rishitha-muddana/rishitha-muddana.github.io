@@ -148,52 +148,199 @@
       <h1 id="name">Hi, I’m <span>Rishitha<svg aria-hidden="true" viewBox="0 0 156 12" preserveAspectRatio="none"><path pathLength="1" d="M3 9 Q76 -1 153 5 Q118 4 76 10" /></svg></span> Muddana</h1>
       <span class="wave-slot">
         <button id="wave" type="button" aria-label="Explore with Rishitha" aria-expanded="false" aria-controls="companion-note">
-          <svg class="outfit" aria-hidden="true" viewBox="0 0 100 148" stroke="#442f2d" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">
+          <svg class="walker" aria-hidden="true" viewBox="0 0 100 148" fill="none" stroke="#41262a" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+            <!-- One character, seen from the front. All seven poses use the same skeleton and artwork. -->
             <defs>
-              <linearGradient id="denim" x2=".8" y2=".35">
-                <stop stop-color="#a8c6df"/><stop offset=".45" stop-color="#7398bd"/><stop offset="1" stop-color="#516c94"/>
+              <linearGradient id="ri-hair" x2=".18" y2="1">
+                <stop stop-color="#493636"/><stop offset=".34" stop-color="#33292d"/><stop offset=".7" stop-color="#211b22"/><stop offset="1" stop-color="#39292b"/>
               </linearGradient>
-              <linearGradient id="cotton" x2=".7" y2=".9">
-                <stop stop-color="#fffae8"/><stop offset=".55" stop-color="#fff3db"/><stop offset="1" stop-color="#dec1a5"/>
+              <linearGradient id="ri-curl" x2=".9" y2=".34">
+                <stop stop-color="#2b2024"/><stop offset=".3" stop-color="#503731"/><stop offset=".7" stop-color="#33262a"/><stop offset="1" stop-color="#1c1921"/>
               </linearGradient>
-              <g id="little-leg">
-                <path fill="url(#denim)" d="M33 115H50L48 139H31Q29 126 33 115Z"/>
-                <path fill="#abc7e0" d="M30 133L48 134V139H30Z" stroke-width="1.7"/>
-                <path fill="#fff7e2" d="M32 137Q26 137 24 142Q22 147 29 147H46Q49 144 46 138Z"/>
-                <path d="M25 144H47M31 138L34 141" fill="none" stroke="#aa7f62" stroke-width="1.6"/>
+              <radialGradient id="ri-skin" cx=".55" cy=".54" r=".58">
+                <stop stop-color="#ffcfab"/><stop offset=".7" stop-color="#f6b88e"/><stop offset="1" stop-color="#d98668"/>
+              </radialGradient>
+              <radialGradient id="ri-blush">
+                <stop stop-color="#f16d66" stop-opacity=".65"/><stop offset="1" stop-color="#f16d66" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ri-iris" x2=".05" y2="1">
+                <stop stop-color="#21121b"/><stop offset=".5" stop-color="#43282b"/><stop offset="1" stop-color="#a86137"/>
+              </linearGradient>
+              <linearGradient id="ri-hand" gradientUnits="userSpaceOnUse" x1="51" y1="56" x2="46" y2="113">
+                <stop stop-color="#ffd0aa"/><stop offset=".6" stop-color="#f5b287"/><stop offset="1" stop-color="#d88661"/>
+              </linearGradient>
+              <linearGradient id="ri-shirt" x2=".32" y2=".99">
+                <stop stop-color="#fffdf4"/><stop offset=".64" stop-color="#fff1d9"/><stop offset="1" stop-color="#edc5a5"/>
+              </linearGradient>
+              <linearGradient id="ri-jeans" x2=".85" y2=".33">
+                <stop stop-color="#567499"/><stop offset=".33" stop-color="#86afd0"/><stop offset="1" stop-color="#537298"/>
+              </linearGradient>
+              <linearGradient id="ri-silver" x2=".9" y2=".8">
+                <stop stop-color="#fffaff"/><stop offset=".25" stop-color="#d7d0dc"/><stop offset="1" stop-color="#918da2"/>
+              </linearGradient>
+              <linearGradient id="ri-glass" x2=".5" y2="1">
+                <stop stop-color="#94e0ff"/><stop offset=".48" stop-color="#35456a"/><stop offset=".6" stop-color="#161931"/><stop offset="1" stop-color="#8b8cb9"/>
+              </linearGradient>
+              <g id="ri-leg">
+                <!-- The tops of the jeans stay underneath the waistband through the entire stride. -->
+                <path fill="url(#ri-jeans)" d="M33 110H49.8L48.6 138 31 137Q29 123 33 110Z"/>
+                <path fill="#486182" stroke="none" d="M48.8 118L47.6 135 38 134 44 132 40 130 45 131Z"/>
+                <path d="M33.5 125L38 123.5M33.5 128L35 127.5" stroke="#b3d2e6" stroke-width="1.1"/>
+                <path fill="#accce2" d="M30.7 132.5L48.5 133.7 48.3 138.3 30.4 137.4Z" stroke-width="1.25"/>
+                <path fill="url(#ri-shirt)" d="M34 136.7L46.6 137.7Q49.2 142 47.1 146.5H28Q24.2 146.4 25.3 142.7Q26.6 138.3 30.6 138.4Z"/>
+                <path fill="#e6c3a9" stroke-width="1.2" d="M25.2 143.4Q32 144.7 47.8 143.4L47.3 146.7H28.2Q24.6 146.8 25.2 143.4Z"/>
+                <path stroke="#9e6b54" stroke-width="1" d="M30.9 139.1Q34.5 139.7 35 142M35 138.2L37.5 140M38.3 138.6L40.5 140.4"/>
               </g>
-              <g id="little-arm">
-                <path fill="#f6b98f" d="M30 97Q29 103 23 107Q17 109 19 115Q21 120 27 117Q32 115 31 111L39 102Z"/>
-                <path fill="url(#cotton)" d="M41 84C30 84 29 91 25 99L37 106L44 97Z"/>
-                <path fill="none" stroke="#b9876e" stroke-width="1.6" d="M28 96L37 101M24 111L27 109"/>
+              <g id="ri-arm">
+                <path fill="url(#ri-hand)" d="M25.7 90L34.5 91 29.4 106C31.2 111.4 27.5 115.5 23.2 114.8C18.3 114.1 17 108.4 20.1 105L22.8 102.4Z"/>
+                <path d="M25 108Q27 104 29.4 106M21.3 112.2L22.1 110" stroke="#a14f38" stroke-width="1"/>
               </g>
-              <g id="raised-sleeve">
-                <path fill="url(#cotton)" d="M40 85Q31 86 25 80L19 90Q25 98 37 97Z"/>
-                <path fill="none" stroke="#b9876e" stroke-width="1.6" d="M28 84L23 92"/>
+              <g id="ri-sleeve">
+                <path fill="url(#ri-shirt)" d="M37 78Q24.4 77 21 92.5L32 97.3 35.5 89.5"/>
+                <path d="M22.6 89.7L32.5 94" stroke="#c0886b" stroke-width="1.05"/>
+              </g>
+              <g id="ri-ear">
+                <path fill="url(#ri-hand)" d="M21 52Q13 48 15.5 57Q17 63 24 61Z"/>
+                <path d="M17.7 55.5L20.2 57.3" stroke="#b66651" stroke-width="1.4"/>
+                <circle cx="20.1" cy="61.4" r="2.1" fill="#ffbf4b" stroke-width="1.1"/>
+                <circle cx="19.6" cy="60.7" r=".9" fill="#fffcd1" stroke="none"/>
+              </g>
+              <g id="ri-eye">
+                <path fill="#fffcf9" stroke="none" d="M23.7 50.5C24.2 42 41.2 41.1 42.4 53.8C42 60 26 62 23.7 50.5Z"/>
+                <ellipse cx="34.6" cy="51.9" rx="6.9" ry="7.45" fill="url(#ri-iris)" stroke="#361c20" stroke-width="1.1"/>
+                <ellipse cx="34.7" cy="51.4" rx="4" ry="5.05" fill="#23131a" stroke="none"/>
+                <path fill="#27161e" stroke="none" d="M42.7 52.6C39.7 43.3 27.4 43.7 24.7 51.9Q20.2 50 19.5 46.8Q21.7 48 23 47.2Q21.8 46 21.9 43.5Q23.6 45.1 25 45.1C31.4 39.8 42.2 42.4 42.7 52.6Z"/>
+                <path d="M26.5 44Q24.9 43.5 24.8 41.5M24.7 51Q25 54.6 27.5 56.6M30.5 58.7Q34.9 61.3 39.4 58.5" stroke="#3e1e21" stroke-width="1"/>
+                <g stroke="none">
+                  <circle cx="31.8" cy="48.6" r="2.55" fill="white"/>
+                  <circle cx="37.8" cy="54.5" r="1.45" fill="#fff9e8"/>
+                  <circle cx="33.5" cy="56.9" r=".85" fill="#ffc798"/>
+                </g>
+              </g>
+              <g id="ri-happy">
+                <path d="M24 53C26.5 46.8 37.4 45.9 41.7 53.1" stroke="#2e1920" stroke-width="3.2"/>
+                <path d="M27.5 49.8Q24 49.6 23.1 46.1M25.1 51.7Q21.4 51.6 20.7 49.4" stroke-width="1.9"/>
               </g>
             </defs>
-            <g class="stride left-leg"><use href="#little-leg"/></g>
-            <g class="stride right-leg"><use href="#little-leg" transform="translate(100) scale(-1 1)"/></g>
-            <g class="sleeve left-arm"><use href="#little-arm"/></g>
-            <g class="sleeve right-arm"><use href="#little-arm" transform="translate(100) scale(-1 1)"/></g>
-            <use class="held-left" href="#raised-sleeve"/>
-            <use class="held-right" href="#raised-sleeve" transform="translate(100) scale(-1 1)"/>
-            <path fill="url(#denim)" d="M33 109H67L69 122L51 123H48L31 122Z"/>
-            <path d="M50 116V122M34 115L39 112M66 115L61 112" stroke="#465472" fill="none" stroke-width="1.7"/>
-            <path fill="url(#cotton)" d="M34 88Q50 78 66 88L65 101Q70 106 66 111Q54 115 33 111Q30 108 34 103Z"/>
-            <path d="M34 103L39 105M63 106L65 104" fill="none" stroke="#c19a81" stroke-width="1.7"/>
-            <circle cx="50" cy="99" r="1.4" fill="#906445" stroke="none"/>
-            <path fill="#925733" d="M33 111Q50 114 67 111V116Q50 119 33 116Z"/>
-            <rect x="46" y="112" width="8" height="6" rx="2" fill="#f4c15d" stroke-width="1.65"/>
-            <g class="bent-right">
-              <path fill="#f6b98f" d="M42 86L53 85Q55 94 60 92L69 100Q65 106 53 104Q44 103 42 86Z"/>
-              <path fill="url(#cotton)" d="M62 86Q70 83 73 96L62 101 58 91" stroke-linecap="round"/>
-              <path fill="none" stroke="#b9876e" stroke-width="1.5" d="M62 97L70 93"/>
+
+            <!-- Continuous silhouette, with the shoulders between the back hair and front curls. -->
+            <path fill="url(#ri-hair)" stroke="#231a20" stroke-width="2" d="M37 7C49 -2 67 4 79 16C88 25 87 39 94 48Q102 61 94 66Q91 73 98 71Q96 79 88 79Q89 87 80 89Q73 94 64 89L36 89C22 98 9 86 11 78Q4 78 2 72Q9 74 6 67C-2 61 4 49 8 43C14 34 10 16 29 9Q33 7 37 7Z"/>
+            <g class="step-left"><use href="#ri-leg"/></g>
+            <g class="step-right"><use href="#ri-leg" transform="translate(100) scale(-1 1)"/></g>
+            <path fill="#5b799c" d="M32.2 107H67.8L69.1 120 54 120.6 50 119 46 120.6 30.9 120Z" stroke="none"/>
+            <path d="M32 110L31 118M68 110L69 118M50 111V119M33 117L38 114M67 117L62 114" stroke="#363044"/>
+            <g class="relaxed-left"><use href="#ri-arm"/></g>
+            <g class="relaxed-right"><use href="#ri-arm" transform="translate(100) scale(-1 1)"/></g>
+            <path fill="url(#ri-shirt)" d="M42 75L32 79Q28 81 28 89L32.3 101.5Q29.4 106.3 32.8 109Q50 112.5 67.2 109Q70.6 106.3 67.7 101.5L72 89Q72 81 68 79L58 75Z"/>
+            <use href="#ri-sleeve"/><use href="#ri-sleeve" transform="translate(100) scale(-1 1)"/>
+            <path d="M32.8 96L33.7 101.5 38 103M67.2 96L66.3 101.5 62.7 104.5M36 106.4L40.4 107.4M50 86V108" stroke="#c18d71" stroke-width="1.1"/>
+            <path d="M43.3 69H56.7L58.3 77 50 86 41.7 77Z" fill="url(#ri-hand)"/>
+            <path d="M42 75L44.1 71.5H56L58 75Q50 81 42 75Z" fill="#c77954" stroke="none"/>
+            <path d="M44 77L50 81 56 77" stroke="#af783f" stroke-width="1"/>
+            <circle cx="50" cy="81" r="1.3" fill="#ffda6a" stroke="#785032" stroke-width=".7"/>
+            <path fill="#fff9eb" d="M42 74L49.6 86.4 41 82 36.5 86 37.3 78ZM58 74L50.4 86.4 59 82 63.5 86 62.7 78Z" stroke="#885744" stroke-width="1.25"/>
+            <path stroke-dasharray=".1 6.3" stroke="#a06a45" stroke-width="2.3" d="M50 90V106"/>
+            <path fill="#96522f" d="M32 108.3Q50 111.8 68 108.3V113.7Q50 117.5 32 113.7Z"/>
+            <path d="M38.5 109.8V114.8M61.5 109.8V114.8" stroke="#5b7796" stroke-width="2.6"/>
+            <rect x="45" y="109.8" width="10" height="6.6" rx="1.5" stroke-width="1.3" fill="#ffcf68"/>
+            <path d="M48.8 113H53" stroke="#a66332" stroke-width="1.3"/>
+
+            <!-- Face and eyes stay registered to the collar and the belt buckle. -->
+            <path fill="url(#ri-skin)" d="M18 44C18 24 32 15 50 15S82 24 82 44L80 54C79.4 66 63.4 74.1 50 74.1S20.6 66 20 54Z"/>
+            <path fill="#b45d43" opacity=".32" stroke="none" d="M20 50Q18 20 41 17Q71 11 81 44Q65 44 57 34L59 39Q45 33 42 25Q33 42 20 50"/>
+            <use href="#ri-ear"/><use href="#ri-ear" transform="translate(100) scale(-1 1)"/>
+            <g fill="url(#ri-blush)" stroke="none"><ellipse cx="28" cy="60.8" rx="10.5" ry="5.5"/><ellipse cx="72" cy="60.8" rx="10.5" ry="5.5"/></g>
+            <path d="M25 61.6L26 60M28 62L29 60.4M71 62L72 60.4M74 61.6L75 60" stroke="#ffe2c6" stroke-width=".9"/>
+            <path d="M24.5 40Q31 33 40.7 38.5Q41.1 40.7 39.5 40.3Q32.6 38 24.5 40ZM75.5 40Q69 33 59.3 38.5Q58.9 40.7 60.5 40.3Q67.4 38 75.5 40Z" fill="#3b2220" stroke-width=".5"/>
+            <use class="eye-left" href="#ri-eye"/>
+            <use class="eye-right" href="#ri-eye" transform="translate(100) scale(-1 1)"/>
+            <use class="happy-left" href="#ri-happy"/>
+            <use class="happy-right" href="#ri-happy" transform="translate(100) scale(-1 1)"/>
+            <path d="M49 59Q50 60.7 51.3 59.3" stroke="#b76846" stroke-width="1.05"/>
+            <g class="smile">
+              <path d="M42.5 63.3Q50 61.4 57.5 63.3C54.7 71.5 45.3 71.5 42.5 63.3Z" fill="#812c32" stroke="#6e302b" stroke-width="1.15"/>
+              <path d="M43.5 63.6Q50 62.2 56.5 63.6L55 65Q50 64.1 45 65Z" fill="#fff9ee" stroke="none"/>
+              <path d="M46 67.5Q50 65.4 54 67.5Q50 70.9 46 67.5" stroke="none" fill="#f99287"/>
             </g>
-            <g class="laptop-grip">
-              <path fill="url(#cotton)" d="M36 87Q22 83 20 97L29 103 36 94M62 86Q75 86 76 98L66 103 60 92"/>
-              <path fill="#f6b98f" d="M20 97Q20 107 32 104L38 102Q44 100 40 94L38 90 29 91 27 99ZM75 97Q76 106 64 104L56 102Q50 100 53 94L56 90 65 89 67 100Z"/>
-              <path fill="none" stroke="#b9876e" stroke-width="1.5" d="M35 94L36 97M60 94L60 97"/>
+            <path class="small-smile" d="M44.3 64Q50 68.9 55.7 64" stroke="#803b30" stroke-width="1.6"/>
+
+            <!-- Side part, warm highlights and loose waves. The curls fall over the sleeves. -->
+            <g stroke="#24191e" stroke-width="1.5">
+              <path fill="url(#ri-curl)" d="M38 7C23 4 13 22 11.7 34C11 44 4 48 4.5 58Q5 64 12 66C4 56 17.4 52 23.4 44Q37 37 41.8 22Q44 13 38 7Z"/>
+              <path fill="url(#ri-hair)" d="M36.5 11C41.5 .5 58.4 .2 72.3 10.9C83.6 18.9 84.9 28.5 87.2 39C89.5 49.2 100.5 52.5 94.5 61.8Q91.9 65.6 87.7 65C93.7 59.8 87 55 81 50Q76.8 47 73.5 39Q57 38.2 49.5 25Q50 31 55.3 35C46.3 32.1 43 25.7 41.2 20.6Q38.8 21 37.7 25.5"/>
+              <path fill="url(#ri-curl)" d="M16.3 59C11.5 62 10 67.7 13 72C16.4 76.7 10.3 80.9 8.8 80.3Q13.1 83.4 18.1 80.2Q18.7 87 27 86.6Q26 90.5 23.4 90.7C33.4 92.8 37.2 85.2 33.8 78.8C30 72.7 24.2 72.8 24.1 64.4Q20.4 67 16.3 59Z"/>
+              <path fill="url(#ri-curl)" d="M83.7 58.7C88.8 61.8 91.1 67.6 87.2 72.7Q85.3 78 92.7 79.4Q86 83.5 82.1 79Q81.4 86.7 74.1 87Q74.1 90.4 77.1 91.2C67.7 92.8 62 85 66.6 77.6C70.7 71.3 76.4 71.6 75.5 64.8Q81.7 66.4 83.7 58.7Z"/>
+              <path d="M37.6 9.2Q47.7 5.7 56.3 10M42.3 18Q51 14 57.3 27Q63 36 73.5 39M34.6 16Q26.2 17 23.8 29.7T12.1 50.6M66.7 14.5Q76 20 78.8 34T92 53M18 68Q15 73 19 79M22 73Q31 83 25 87M72 82Q78.6 76 77 71M84.7 68Q81 72 83 76" stroke-width="1.05"/>
+              <path d="M43.3 6.2Q58 1.4 73 15M17.2 23Q23 10 34.2 10.2M59 18Q64 28 71.5 30M9.5 51Q4.5 58 9 62M89.8 48Q99 58 91.4 62M30.3 89Q36 86 30 78M67.7 86.8Q65 82.8 72.3 76" stroke="#79534a" stroke-width="1.2"/>
+            </g>
+            <path d="M16 31Q18 20 23 19L21 24 24 23 21 30 20 27ZM25.2 28.8Q28 19 34 19L31.4 22 34 21.5 29 29 29 26ZM55 21Q60.5 20 65 24L62 24.6 66.3 29 59 26 59 28ZM69.6 18Q78.5 19 82.5 30L78 27.2 78 30 72.5 24 75.2 24ZM17 64Q18 70 25 73L22.8 73.6 24 76Q16 73 17 64M80 65Q81 73 74 76L76 71 73 72Z" fill="#c08a68" opacity=".38" stroke="none"/>
+
+            <!-- The raised arm rotates from the elbow so the wrist stays continuous. -->
+            <g class="hello-pose">
+              <g class="waving-arm">
+                <path fill="url(#ri-hand)" d="M77.7 91.5Q80 88 82.6 77.4Q79 75 76.8 69.3Q76.2 66 78.8 67.3L81.8 70.2 80.9 62Q81 59.6 83.2 60.4L85.5 67 85.9 59.6Q86.8 56.5 89.1 59.2L89.3 66.6 92 61.7Q93.8 59 95.2 61.4L92.8 69 96.5 66.6Q99.2 66 98 69L91.6 77.4Q89 89 86.8 94.1Q80 104 69.5 96.3Z"/>
+                <path d="M82 70.7Q85 70.4 86 73.9" stroke="#ac6245" stroke-width="1.05"/>
+              </g>
+            </g>
+            <g class="laptop-pose">
+              <path fill="url(#ri-hand)" d="M21.3 92.8Q18.7 104.8 30.8 104.4L42 98H58L69.2 104.4Q81.3 104.8 78.7 92.8L70.5 96.5H29.5Z"/>
+              <path fill="url(#ri-silver)" d="M27 78H73Q75 78 74.7 81L71.8 100H28.2L25.3 81Q25 78 27 78Z"/>
+              <path d="M25.9 99H74.1Q74 102.6 70 102.6H30Q26 102.6 25.9 99Z" fill="#858399" stroke-width="1.25"/>
+              <path fill="#fffaff" stroke="none" d="M50 87C45.9 82.8 42.8 88.5 50 92.8C57.2 88.5 54.1 82.8 50 87Z"/>
+              <path fill="url(#ri-hand)" d="M22.7 101.1Q19.5 94 27.5 93L31 93.3Q35 93.5 33.3 97Q35.3 99.1 32 101.5L27 103M77.3 101.1Q80.5 94 72.5 93L69 93.3Q65 93.5 66.7 97Q64.7 99.1 68 101.5L73 103"/>
+              <path stroke="#ad5f46" stroke-width="1.05" d="M33 97.1L28.8 97M67 97.1L71.2 97"/>
+            </g>
+            <g class="search-pose">
+              <path fill="url(#ri-hand)" d="M31 96.6Q23.2 102.8 16.2 95C13.9 92 13.1 84 15.6 78L23.3 78Q22.2 88 25.1 90Z"/>
+              <path d="M26.9 67.3L17.3 87" stroke-width="6.8"/><path d="M26.9 67.3L17.3 87" stroke="#bb7438" stroke-width="3.8"/>
+              <circle cx="33.5" cy="51.5" r="17.2" fill="#a2deff" fill-opacity=".15" stroke-width="6"/>
+              <circle cx="33.5" cy="51.5" r="17.2" stroke="#f6be56" stroke-width="2.8"/>
+              <path d="M20.4 50.5Q20.9 42.5 30 38.7M42 61L44 58.8" stroke="#fff" stroke-width="1.9"/>
+              <path fill="url(#ri-hand)" d="M15.4 82Q10.7 78 14.7 72Q17.6 68 24.2 71Q29.7 73 26.4 76Q28.1 79 25.1 80.5Q25 84 21.2 83.9Z"/>
+              <path d="M26 76L20.6 74M25 80L19.5 78" stroke="#a35d46" stroke-width="1.15"/>
+            </g>
+            <g class="thought-pose">
+              <g stroke="#35212a" stroke-width="2.25" fill="#ffe9c9" fill-opacity=".08">
+                <circle cx="33.5" cy="51.1" r="13.4"/><circle cx="66.5" cy="51.1" r="13.4"/>
+                <path d="M16.7 45.8L20.6 47M79.4 47L83.3 45.8M46.7 49.8Q50 47.4 53.3 49.8"/>
+              </g>
+              <path d="M22 47Q25 40 32 39.7M55 47Q58 40 65 39.7" stroke="#e0ab66" stroke-width="1.2"/>
+              <path fill="url(#ri-hand)" d="M77 93.6C75 102.7 64.2 105 58.6 96L50.3 82Q45.4 79 45.6 74Q45.6 71.6 48 72Q49 74 51.1 74.5L59.3 70Q63.8 68.9 62.7 72L59 75Q62.6 75.2 60.9 78.5Q61 81 59.5 82.6L65.9 90.9Q67.3 92.3 69.4 92.4Z"/>
+              <path d="M59 75L54 77.4M60.6 78.3L56.1 80.2" stroke="#a35d46" stroke-width="1.15"/>
+            </g>
+            <g class="grad-pose">
+              <path fill="#262337" d="M11.8 13.4L49.8 1.8 88.2 13.4 50 26Z"/>
+              <path fill="#393652" d="M22.6 16.6Q49 5.4 77.2 16.6L77.5 26Q50 14 22.5 26Z"/>
+              <path d="M13.7 13.4L50 2.7 86 13.4M24 17.1Q50 6.6 76 17.1" stroke="#736584" stroke-width="1.15"/>
+              <path d="M50 11.3L82.1 16.1 84 31.7" stroke="#ffca4e" stroke-width="2.1"/>
+              <path d="M84 28.4L80 42Q85 44 90.6 41L85.7 28.2Z" fill="#eb8e13"/>
+              <path d="M84.3 30.5L84 41M85.8 34L87.4 40" stroke="#ffdb6b" stroke-width="1.3"/>
+              <circle cx="84.5" cy="28.3" r="3.1" fill="#ffcc46"/>
+            </g>
+            <g class="camera-pose">
+              <path fill="url(#ri-hand)" d="M30.2 96.5Q24.7 101.5 17.1 96.4C8.2 90.5 10 75 12 56.6L20.6 55.4Q18.6 78.9 23 88.6ZM77.7 93.3Q72.6 104.8 62.6 99.4C57.8 96.6 51.5 85 43.5 71L52.5 66.5Q62 81.8 67.1 89Q68.6 91.4 71.1 91.9Z"/>
+              <path d="M18.5 43V39.8H26V43M34.5 43L37.2 38.5H46L49.5 43" fill="#908685"/>
+              <rect x="13.5" y="42.1" width="44.6" height="23.2" rx="3.7" fill="url(#ri-silver)"/>
+              <path d="M14 48.1H57.7V62.3H14Z" fill="#34313a"/>
+              <rect x="48.4" y="44.1" width="6.1" height="3.2" rx="1" fill="#34313a" stroke-width="1.1"/>
+              <circle cx="37.6" cy="54.1" r="11.5" fill="url(#ri-silver)"/>
+              <circle cx="37.6" cy="54.1" r="9.1" fill="url(#ri-glass)" stroke-width="2.5" stroke="#201e2a"/>
+              <circle cx="37.6" cy="54.1" r="5.5" fill="#19192c" stroke="#8e95ac" stroke-width="1"/>
+              <circle cx="34.3" cy="50.5" r="2.4" fill="white" stroke="none"/>
+              <circle cx="41.4" cy="56.5" r="1.1" fill="#bde8ff" stroke="none"/>
+              <path fill="url(#ri-hand)" d="M11.6 61L9.7 52.1Q9.7 48 13 44.1L17.6 40.1C20 38.4 23.3 39.8 21.1 42.6L18.6 45.6Q26.2 44.8 24.9 49.1Q27.8 51.5 24 53.5Q25.6 56 21 57.5L20.5 61.5M45 74.5Q37.6 73.6 37.8 69.5Q35.6 66.3 39.8 65.2Q39.6 62.8 43.1 62.6Q51.6 61.8 53.7 66.2L55.3 70.4"/>
+              <path d="M18.6 45.6L15.9 47.1M24.9 49.1L18.3 49.6M24.1 53.5L18.7 53.9M39.8 65.2L46.8 66.3M37.8 69.5L44.1 70.4" stroke="#a35d46" stroke-width="1.15"/>
+            </g>
+            <g class="letter-pose">
+              <path fill="url(#ri-hand)" d="M69.6 96.7C75.5 104.1 86.6 100.1 88.3 90.2L90.2 81.4 81.5 79.8Q79.5 88.4 76 90.9Z"/>
+              <g transform="rotate(12 78 72)">
+                <rect x="61" y="60.5" width="34.2" height="23.6" rx="2.1" fill="#ffeed1"/>
+                <path d="M62.1 82L75 71M94.4 82L80.4 71" stroke="#ba8262" stroke-width="1.3"/>
+                <path d="M62.1 61.4L78 74.9 94.4 61.4Z" fill="#fffff0" stroke="#8f6555" stroke-width="1.1"/>
+                <path d="M78 70C72.8 63.4 65.8 72.5 78 78.3C90.2 72.5 83.2 63.4 78 70" fill="#e95e54" stroke="none"/>
+              </g>
+              <path fill="url(#ri-hand)" d="M79.3 87Q78.8 81.5 81 80L85.5 77.3Q89.8 75.2 89 79.2Q94.1 79.7 92 84.1Q94 87 88.6 89.2"/>
+              <path d="M89 79.2L84 81.5M92 84L86 85.4" stroke="#a35d46" stroke-width="1.15"/>
             </g>
           </svg>
           <span class="face"><img src="/portfolio/rishitha-icon.webp" alt="" width="68" height="68"><i aria-hidden="true"></i></span>

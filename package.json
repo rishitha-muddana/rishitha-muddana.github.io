@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/check-site.mjs dist",
-    "check": "node --check public/portfolio/portfolio.js && node --check public/portfolio/guide.js && node --check public/portfolio/breeze.js && node scripts/check-site.mjs",
+    "check": "node --check public/portfolio/portfolio.js && node --check public/portfolio/projects.js && node --check public/portfolio/guide.js && node --check public/portfolio/breeze.js && node scripts/check-site.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

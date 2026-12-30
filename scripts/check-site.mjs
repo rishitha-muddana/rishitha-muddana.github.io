@@ -30,6 +30,22 @@ const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[
 for (const [, id] of html.matchAll(/<a\b[^>]*\bhref="#([^"]+)"/g)) {
   assert.ok(ids.has(id), `Missing section: #${id}`)
 }
+
+// The grid and the guide both look up project details by article ID.
+const projects = html.match(/<section id="projects"[^>]*>([\s\S]*?)<\/section>/)[1]
+const cards = [...projects.matchAll(/<article id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)]
+assert.ok(cards.length > 0)
+for (const [, id, card] of cards) {
+  const panel = card.match(/aria-controls="([^"]+)"/)?.[1]
+  const summary = card.match(/aria-describedby="([^"]+)"/)?.[1]
+  assert.ok(ids.has(panel) && ids.has(summary), 'Missing project panel or summary for ' + id)
+  const details = html.split('<template id="read-' + id + '">')[1]?.split('</template>')[0]
+  assert.ok(details?.includes('data-hint='), 'Missing project description for ' + id)
+  assert.doesNotMatch(card + details, /<(?:b|strong|mark)\b/i)
+  const repo = details.match(/href="https:\/\/github\.com\/rishitha-muddana\/([^"/]+)"/)?.[1]
+  assert.ok(repo && details.includes('href="' + site + repo + '/"'), 'Missing source or demo for ' + id)
+}
+
 const paths = new Set([new URL(page.mainEntity.image).pathname])
 for (const [, path] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) paths.add(path)
 for (const [, path] of read('portfolio/styles.css').matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
@@ -39,4 +55,4 @@ for (const path of paths) {
   const file = statSync(join(root, path))
   assert.ok(file.isFile() && file.size > 0, `Missing file: ${path}`)
 }
-console.log(`Checked search metadata, page links and ${paths.size} local assets.`)
+console.log(`Checked search metadata, page links, ${cards.length} projects and ${paths.size} local assets.`)
